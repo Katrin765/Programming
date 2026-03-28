@@ -65,12 +65,12 @@ namespace Programming.Model
         /// <summary>
         /// Конструктор с параметрами
         /// </summary>
-        public Rectangle(double length, double width, string color, string test)
+        public Rectangle(double length, double width, string color)
         {
             Length = length;
             Width = width;
             Color = color;
-            test;
+           
         }
     }
 }
