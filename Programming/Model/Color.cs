@@ -11,6 +11,7 @@ namespace Programming.Model
         Blue,
         Yellow,
         Black,
+        Orange,
         White
     }
 }
