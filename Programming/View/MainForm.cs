@@ -499,5 +499,10 @@ namespace Programming
         {
 
         }
+
+        private void tabPageRestangles_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
