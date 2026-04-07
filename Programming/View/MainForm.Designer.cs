@@ -77,19 +77,14 @@
             textBoxMovieTitle = new TextBox();
             listBoxMovies = new ListBox();
             tabPageRestangles = new TabPage();
+            label23 = new Label();
             label22 = new Label();
-            this.textWidth = new TextBox();
             label21 = new Label();
             label20 = new Label();
             label19 = new Label();
-            this.textHeigth = new TextBox();
-            this.textY = new TextBox();
-            this.textX = new TextBox();
-            label18 = new Label();
-            textBoxId = new TextBox();
             panelRectangleInfo = new Panel();
             listBoxRec = new ListBox();
-            label23 = new Label();
+            button1 = new Button();
             tabControl1.SuspendLayout();
             tabPage3.SuspendLayout();
             groupBox4.SuspendLayout();
@@ -562,17 +557,12 @@
             // 
             // tabPageRestangles
             // 
+            tabPageRestangles.Controls.Add(button1);
             tabPageRestangles.Controls.Add(label23);
             tabPageRestangles.Controls.Add(label22);
-            tabPageRestangles.Controls.Add(this.textBoxId);
             tabPageRestangles.Controls.Add(label21);
             tabPageRestangles.Controls.Add(label20);
             tabPageRestangles.Controls.Add(label19);
-            tabPageRestangles.Controls.Add(textBox4);
-            tabPageRestangles.Controls.Add(textBox3);
-            tabPageRestangles.Controls.Add(this.textBoxY);
-            tabPageRestangles.Controls.Add(label18);
-            tabPageRestangles.Controls.Add(textBoxX);
             tabPageRestangles.Controls.Add(panelRectangleInfo);
             tabPageRestangles.Controls.Add(listBoxRec);
             tabPageRestangles.Location = new Point(4, 29);
@@ -582,9 +572,17 @@
             tabPageRestangles.TabIndex = 3;
             tabPageRestangles.Text = "Restangles";
             tabPageRestangles.UseVisualStyleBackColor = true;
-            tabPageRestangles.Click += tabPageRestangles_Click;
             // 
-            // listBoxRec
+            // label23
+            // 
+            label23.AutoSize = true;
+            label23.Location = new Point(19, 187);
+            label23.Name = "label23";
+            label23.Size = new Size(139, 20);
+            label23.TabIndex = 10;
+            label23.Text = "Selected Rectangle:";
+            // 
+            // label22
             // 
             label22.AutoSize = true;
             label22.Location = new Point(19, 362);
@@ -593,15 +591,7 @@
             label22.TabIndex = 9;
             label22.Text = "Heigth:";
             // 
-            // textWidth
-            // 
-            this.textWidth.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            this.textWidth.Location = new Point(94, 329);
-            this.textWidth.Name = "textWidth";
-            this.textWidth.Size = new Size(78, 27);
-            this.textWidth.TabIndex = 8;
-            // 
-            // label18
+            // label21
             // 
             label21.AutoSize = true;
             label21.Location = new Point(6, 329);
@@ -628,48 +618,6 @@
             label19.TabIndex = 5;
             label19.Text = "X:";
             // 
-            // textHeigth
-            // 
-            this.textHeigth.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            this.textHeigth.Location = new Point(94, 362);
-            this.textHeigth.Name = "textHeigth";
-            this.textHeigth.Size = new Size(131, 27);
-            this.textHeigth.TabIndex = 4;
-            // 
-            // textY
-            // 
-            this.textY.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            this.textY.Location = new Point(79, 295);
-            this.textY.Name = "textY";
-            this.textY.Size = new Size(113, 27);
-            this.textY.TabIndex = 3;
-            // 
-            // textX
-            // 
-            this.textX.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            this.textX.Location = new Point(91, 262);
-            this.textX.Name = "textX";
-            this.textX.Size = new Size(81, 27);
-            this.textX.TabIndex = 2;
-            // 
-            // label18
-            // 
-            label18.AutoSize = true;
-            label18.Location = new Point(19, 227);
-            label18.Name = "label18";
-            label18.Size = new Size(25, 20);
-            label18.TabIndex = 0;
-            label18.Text = "Id:";
-            // 
-            // textBoxId
-            // 
-            textBoxId.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            textBoxId.Location = new Point(50, 224);
-            textBoxId.Name = "textBoxId";
-            textBoxId.ReadOnly = true;
-            textBoxId.Size = new Size(154, 27);
-            textBoxId.TabIndex = 1;
-            // 
             // panelRectangleInfo
             // 
             panelRectangleInfo.Anchor = AnchorStyles.Top | AnchorStyles.Right;
@@ -688,26 +636,14 @@
             listBoxRec.Size = new Size(137, 84);
             listBoxRec.TabIndex = 0;
             // 
-            // buttonAdd
+            // button1
             // 
-            buttonAdd.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            buttonAdd.FlatStyle = FlatStyle.Flat;
-            buttonAdd.Location = new Point(285, 101);
-            buttonAdd.Name = "buttonAdd";
-            buttonAdd.Size = new Size(59, 26);
-            buttonAdd.TabIndex = 10;
-            buttonAdd.Text = "Add";
-            buttonAdd.TextAlign = ContentAlignment.MiddleLeft;
-            buttonAdd.UseVisualStyleBackColor = true;
-            // 
-            // buttonRemove
-            // 
-            label23.AutoSize = true;
-            label23.Location = new Point(19, 187);
-            label23.Name = "label23";
-            label23.Size = new Size(139, 20);
-            label23.TabIndex = 10;
-            label23.Text = "Selected Rectangle:";
+            button1.Location = new Point(293, 74);
+            button1.Name = "button1";
+            button1.Size = new Size(31, 164);
+            button1.TabIndex = 11;
+            button1.Text = "button1";
+            button1.UseVisualStyleBackColor = true;
             // 
             // MainForm
             // 
@@ -799,5 +735,6 @@
         private Panel panelRectangleInfo;
         private Label label22;
         private Label label23;
+        private Button button1;
     }
 }
