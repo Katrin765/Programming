@@ -77,19 +77,18 @@
             textBoxMovieTitle = new TextBox();
             listBoxMovies = new ListBox();
             tabPageRestangles = new TabPage();
-            label22 = new Label();
-            this.textBoxId = new TextBox();
-            label21 = new Label();
-            label20 = new Label();
-            label19 = new Label();
-            textBox4 = new TextBox();
-            textBox3 = new TextBox();
-            this.textBoxY = new TextBox();
-            label18 = new Label();
-            textBoxX = new TextBox();
-            panelRectangleInfo = new Panel();
             listBoxRec = new ListBox();
-            label23 = new Label();
+            panelRectangleInfo = new Panel();
+            label18 = new Label();
+            textBox1 = new TextBox();
+            textBox2 = new TextBox();
+            textBox3 = new TextBox();
+            textBox4 = new TextBox();
+            label19 = new Label();
+            label20 = new Label();
+            label21 = new Label();
+            textBox5 = new TextBox();
+            label22 = new Label();
             tabControl1.SuspendLayout();
             tabPage3.SuspendLayout();
             groupBox4.SuspendLayout();
@@ -562,17 +561,17 @@
             // 
             // tabPageRestangles
             // 
-            tabPageRestangles.Controls.Add(label23);
             tabPageRestangles.Controls.Add(label22);
-            tabPageRestangles.Controls.Add(this.textBoxId);
+            tabPageRestangles.Controls.Add(textBox5);
+>>>>>>> f37107e (Изменеия до 5 лабораторной работы)
             tabPageRestangles.Controls.Add(label21);
             tabPageRestangles.Controls.Add(label20);
             tabPageRestangles.Controls.Add(label19);
             tabPageRestangles.Controls.Add(textBox4);
             tabPageRestangles.Controls.Add(textBox3);
-            tabPageRestangles.Controls.Add(this.textBoxY);
+            tabPageRestangles.Controls.Add(textBox2);
             tabPageRestangles.Controls.Add(label18);
-            tabPageRestangles.Controls.Add(textBoxX);
+            tabPageRestangles.Controls.Add(textBox1);
             tabPageRestangles.Controls.Add(panelRectangleInfo);
             tabPageRestangles.Controls.Add(listBoxRec);
             tabPageRestangles.Location = new Point(4, 29);
@@ -583,14 +582,13 @@
             tabPageRestangles.Text = "Restangles";
             tabPageRestangles.UseVisualStyleBackColor = true;
             // 
-            // label22
+            // listBoxRec
             // 
-            label22.AutoSize = true;
-            label22.Location = new Point(19, 362);
-            label22.Name = "label22";
-            label22.Size = new Size(57, 20);
-            label22.TabIndex = 9;
-            label22.Text = "Heigth:";
+            listBoxRec.FormattingEnabled = true;
+            listBoxRec.Location = new Point(8, 15);
+            listBoxRec.Name = "listBoxRec";
+            listBoxRec.Size = new Size(137, 84);
+            listBoxRec.TabIndex = 0;
             // 
             // textBoxId
             // 
@@ -599,7 +597,7 @@
             this.textBoxId.Size = new Size(157, 27);
             this.textBoxId.TabIndex = 8;
             // 
-            // label21
+            // label18
             // 
             label21.AutoSize = true;
             label21.Location = new Point(19, 332);
@@ -681,12 +679,12 @@
             // 
             // label23
             // 
-            label23.AutoSize = true;
-            label23.Location = new Point(19, 187);
-            label23.Name = "label23";
-            label23.Size = new Size(139, 20);
-            label23.TabIndex = 10;
-            label23.Text = "Selected Rectangle:";
+            label22.AutoSize = true;
+            label22.Location = new Point(283, 226);
+            label22.Name = "label22";
+            label22.Size = new Size(58, 20);
+            label22.TabIndex = 9;
+            label22.Text = "label22";
             // 
             // MainForm
             // 
@@ -774,9 +772,8 @@
         private TextBox textBox3;
         private TextBox textBox2;
         private Label label18;
-        private TextBox textBoxX;
+        private TextBox textBox1;
         private Panel panelRectangleInfo;
         private Label label22;
-        private Label label23;
     }
 }
