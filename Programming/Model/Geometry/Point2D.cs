@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Programming.Model
+namespace Programming.Model.Geometry
 {
     public class Point2D
     {
@@ -12,18 +12,16 @@ namespace Programming.Model
         public double X
         {
             get { return _x; }
-            private set
+            set
             {
-                Validator.AssertOnPositiveValue(value, nameof(X));
                 _x = value;
             }
         }
         public double Y
         {
             get { return _y; }
-            private set
+            set
             {
-                Validator.AssertOnPositiveValue(value, nameof(Y));
                 _y = value;
             }
         }

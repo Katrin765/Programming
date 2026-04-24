@@ -77,14 +77,7 @@
             textBoxMovieTitle = new TextBox();
             listBoxMovies = new ListBox();
             tabPageRestangles = new TabPage();
-            label23 = new Label();
-            label22 = new Label();
-            label21 = new Label();
-            label20 = new Label();
-            label19 = new Label();
-            panelRectangleInfo = new Panel();
-            listBoxRec = new ListBox();
-            button1 = new Button();
+            rectanglesCollisionControl1 = new RectanglesCollisionControl();
             tabControl1.SuspendLayout();
             tabPage3.SuspendLayout();
             groupBox4.SuspendLayout();
@@ -106,7 +99,7 @@
             tabControl1.Location = new Point(0, 0);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(800, 450);
+            tabControl1.Size = new Size(853, 542);
             tabControl1.TabIndex = 0;
             // 
             // tabPage3
@@ -557,99 +550,28 @@
             // 
             // tabPageRestangles
             // 
-            tabPageRestangles.Controls.Add(button1);
-            tabPageRestangles.Controls.Add(label23);
-            tabPageRestangles.Controls.Add(label22);
-            tabPageRestangles.Controls.Add(label21);
-            tabPageRestangles.Controls.Add(label20);
-            tabPageRestangles.Controls.Add(label19);
-            tabPageRestangles.Controls.Add(panelRectangleInfo);
-            tabPageRestangles.Controls.Add(listBoxRec);
+            tabPageRestangles.Controls.Add(rectanglesCollisionControl1);
             tabPageRestangles.Location = new Point(4, 29);
             tabPageRestangles.Name = "tabPageRestangles";
             tabPageRestangles.Padding = new Padding(3);
-            tabPageRestangles.Size = new Size(792, 417);
+            tabPageRestangles.Size = new Size(845, 509);
             tabPageRestangles.TabIndex = 3;
             tabPageRestangles.Text = "Restangles";
             tabPageRestangles.UseVisualStyleBackColor = true;
             // 
-            // label23
+            // rectanglesCollisionControl1
             // 
-            label23.AutoSize = true;
-            label23.Location = new Point(19, 187);
-            label23.Name = "label23";
-            label23.Size = new Size(139, 20);
-            label23.TabIndex = 10;
-            label23.Text = "Selected Rectangle:";
-            // 
-            // label22
-            // 
-            label22.AutoSize = true;
-            label22.Location = new Point(19, 362);
-            label22.Name = "label22";
-            label22.Size = new Size(57, 20);
-            label22.TabIndex = 9;
-            label22.Text = "Heigth:";
-            // 
-            // label21
-            // 
-            label21.AutoSize = true;
-            label21.Location = new Point(6, 329);
-            label21.Name = "label21";
-            label21.Size = new Size(52, 20);
-            label21.TabIndex = 7;
-            label21.Text = "Width:";
-            // 
-            // label20
-            // 
-            label20.AutoSize = true;
-            label20.Location = new Point(19, 300);
-            label20.Name = "label20";
-            label20.Size = new Size(20, 20);
-            label20.TabIndex = 6;
-            label20.Text = "Y:";
-            // 
-            // label19
-            // 
-            label19.AutoSize = true;
-            label19.Location = new Point(19, 262);
-            label19.Name = "label19";
-            label19.Size = new Size(21, 20);
-            label19.TabIndex = 5;
-            label19.Text = "X:";
-            // 
-            // panelRectangleInfo
-            // 
-            panelRectangleInfo.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            panelRectangleInfo.BorderStyle = BorderStyle.FixedSingle;
-            panelRectangleInfo.Location = new Point(367, 6);
-            panelRectangleInfo.Name = "panelRectangleInfo";
-            panelRectangleInfo.Size = new Size(422, 405);
-            panelRectangleInfo.TabIndex = 1;
-            // 
-            // listBoxRec
-            // 
-            listBoxRec.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            listBoxRec.FormattingEnabled = true;
-            listBoxRec.Location = new Point(8, 15);
-            listBoxRec.Name = "listBoxRec";
-            listBoxRec.Size = new Size(137, 84);
-            listBoxRec.TabIndex = 0;
-            // 
-            // button1
-            // 
-            button1.Location = new Point(293, 74);
-            button1.Name = "button1";
-            button1.Size = new Size(31, 164);
-            button1.TabIndex = 11;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = true;
+            rectanglesCollisionControl1.Dock = DockStyle.Fill;
+            rectanglesCollisionControl1.Location = new Point(3, 3);
+            rectanglesCollisionControl1.Name = "rectanglesCollisionControl1";
+            rectanglesCollisionControl1.Size = new Size(839, 503);
+            rectanglesCollisionControl1.TabIndex = 0;
             // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(853, 542);
             Controls.Add(tabControl1);
             Name = "MainForm";
             Text = "Form1";
@@ -667,7 +589,6 @@
             tabPage2.ResumeLayout(false);
             tabPage2.PerformLayout();
             tabPageRestangles.ResumeLayout(false);
-            tabPageRestangles.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -686,7 +607,6 @@
         private ListBox listBoxRectangles;
         private TabPage tabPage2;
         private TextBox textBoxRating;
-        private TextBox textBox4;
         private TextBox textBoxMovieYear;
         private TextBox textBoxMovieDuration;
         private TextBox textBoxMovieTitle;
@@ -697,7 +617,6 @@
         private Label label6;
         private Label label5;
         private Label label4;
-        private TextBox textBox5;
         private Label label8;
         private TabPage tabPage3;
         private GroupBox groupBox2;
@@ -724,17 +643,7 @@
         private TextBox textBoxRectangleId;
         private Label label17;
         private TabPage tabPageRestangles;
-        private ListBox listBoxRec;
-        private Label label21;
-        private Label label20;
-        private Label label19;
-        private TextBox textBox3;
-        private TextBox textBox2;
-        private Label label18;
         private TextBox textBoxX;
-        private Panel panelRectangleInfo;
-        private Label label22;
-        private Label label23;
-        private Button button1;
+        private RectanglesCollisionControl rectanglesCollisionControl1;
     }
 }
