@@ -1,4 +1,5 @@
-﻿using System;
+﻿using ObjectOrientedPractics.Services;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -13,25 +14,16 @@ namespace ObjectOrientedPractics.Model
         private string _info;
         private double _cost;
 
-        public int Id => _id;
-        private static int _idCounter = 0;
-         
-        public Item(string name, string info, double cost)
-        {
-            _id = ++_idCounter;
-            Name = name;
-            Info = info;
-            Cost = cost;
+        public int Id
+        {  
+            get { return _id; } 
         }
         public string Name
         {
             get { return _name; }
             set
             {
-                if (string.IsNullOrEmpty(value) || value.Length > 200)
-                {
-                    throw new ArgumentException("");
-                }
+                ValueValidator.AssertStringOnLength(value, 200, nameof(Name));
                 _name = value;
             }
         }
@@ -40,10 +32,7 @@ namespace ObjectOrientedPractics.Model
             get { return _info; }
             set
             {
-                if (value != null && value.Length > 1000)
-                {
-                    throw new ArgumentException("");
-                }
+                ValueValidator.AssertStringOnLength(value, 1000, nameof(Info));
                 _info = value;
             }
         }
@@ -54,10 +43,17 @@ namespace ObjectOrientedPractics.Model
             {
                 if (value < 0 || value > 100000)
                 {
-                    throw new ArgumentException("");
+                    throw new ArgumentException("Стоимость должна быть в диапазоне от 0 до 100 000!");
                 }
                 _cost = value;
             }
+        }
+        public Item(string name, string info, double cost)
+        {
+            _id = IdGenerator.GetNextId();
+            Name = name;
+            Info = info;
+            Cost = cost;
         }
     }
 }
