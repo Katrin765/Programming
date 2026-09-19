@@ -31,8 +31,8 @@
             tableLayoutPanel1 = new TableLayoutPanel();
             panel1 = new Panel();
             tableLayoutPanel2 = new TableLayoutPanel();
-            RemoveButton = new Button();
             AddButton = new Button();
+            RemoveButton = new Button();
             label1 = new Label();
             ItemsListBox = new ListBox();
             panel2 = new Panel();
@@ -40,7 +40,7 @@
             label5 = new Label();
             label4 = new Label();
             label3 = new Label();
-            DescriptionTextBox = new TextBox();
+            InfoTextBox = new TextBox();
             NameTextBox = new TextBox();
             CostTextBox = new TextBox();
             IdTextBox = new TextBox();
@@ -54,8 +54,8 @@
             // tableLayoutPanel1
             // 
             tableLayoutPanel1.ColumnCount = 2;
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
-            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 50F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40F));
+            tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60F));
             tableLayoutPanel1.Controls.Add(panel1, 0, 0);
             tableLayoutPanel1.Controls.Add(panel2, 1, 0);
             tableLayoutPanel1.Dock = DockStyle.Fill;
@@ -63,8 +63,7 @@
             tableLayoutPanel1.Name = "tableLayoutPanel1";
             tableLayoutPanel1.RowCount = 1;
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel1.Size = new Size(929, 598);
+            tableLayoutPanel1.Size = new Size(800, 600);
             tableLayoutPanel1.TabIndex = 0;
             // 
             // panel1
@@ -75,44 +74,45 @@
             panel1.Dock = DockStyle.Fill;
             panel1.Location = new Point(3, 3);
             panel1.Name = "panel1";
-            panel1.Size = new Size(458, 592);
+            panel1.Size = new Size(314, 594);
             panel1.TabIndex = 0;
             // 
             // tableLayoutPanel2
             // 
+            tableLayoutPanel2.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             tableLayoutPanel2.ColumnCount = 3;
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 33.3333321F));
-            tableLayoutPanel2.Controls.Add(RemoveButton, 1, 0);
             tableLayoutPanel2.Controls.Add(AddButton, 0, 0);
-            tableLayoutPanel2.Location = new Point(3, 524);
+            tableLayoutPanel2.Controls.Add(RemoveButton, 1, 0);
+            tableLayoutPanel2.Location = new Point(3, 541);
             tableLayoutPanel2.Name = "tableLayoutPanel2";
             tableLayoutPanel2.RowCount = 1;
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
             tableLayoutPanel2.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel2.Size = new Size(447, 65);
+            tableLayoutPanel2.Size = new Size(308, 50);
             tableLayoutPanel2.TabIndex = 4;
-            // 
-            // RemoveButton
-            // 
-            RemoveButton.Location = new Point(151, 3);
-            RemoveButton.Name = "RemoveButton";
-            RemoveButton.Size = new Size(142, 59);
-            RemoveButton.TabIndex = 3;
-            RemoveButton.Text = "Remove";
-            RemoveButton.UseVisualStyleBackColor = true;
-            RemoveButton.Click += RemoveButton_Click;
             // 
             // AddButton
             // 
             AddButton.Location = new Point(3, 3);
             AddButton.Name = "AddButton";
-            AddButton.Size = new Size(142, 59);
+            AddButton.Size = new Size(96, 44);
             AddButton.TabIndex = 2;
             AddButton.Text = "Add";
             AddButton.UseVisualStyleBackColor = true;
             AddButton.Click += AddButton_Click;
+            // 
+            // RemoveButton
+            // 
+            RemoveButton.Location = new Point(105, 3);
+            RemoveButton.Name = "RemoveButton";
+            RemoveButton.Size = new Size(96, 44);
+            RemoveButton.TabIndex = 3;
+            RemoveButton.Text = "Remove";
+            RemoveButton.UseVisualStyleBackColor = true;
+            RemoveButton.Click += RemoveButton_Click;
             // 
             // label1
             // 
@@ -128,26 +128,29 @@
             // 
             ItemsListBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             ItemsListBox.FormattingEnabled = true;
-            ItemsListBox.Location = new Point(11, 34);
+            ItemsListBox.IntegralHeight = false;
+            ItemsListBox.Location = new Point(3, 34);
             ItemsListBox.Name = "ItemsListBox";
-            ItemsListBox.Size = new Size(439, 484);
+            ItemsListBox.Size = new Size(308, 504);
             ItemsListBox.TabIndex = 1;
+            ItemsListBox.SelectedIndexChanged += ItemsListBox_SelectedIndexChanged;
             // 
             // panel2
             // 
+            panel2.BackColor = Color.White;
             panel2.Controls.Add(label6);
             panel2.Controls.Add(label5);
             panel2.Controls.Add(label4);
             panel2.Controls.Add(label3);
-            panel2.Controls.Add(DescriptionTextBox);
+            panel2.Controls.Add(InfoTextBox);
             panel2.Controls.Add(NameTextBox);
             panel2.Controls.Add(CostTextBox);
             panel2.Controls.Add(IdTextBox);
             panel2.Controls.Add(label2);
             panel2.Dock = DockStyle.Fill;
-            panel2.Location = new Point(467, 3);
+            panel2.Location = new Point(323, 3);
             panel2.Name = "panel2";
-            panel2.Size = new Size(459, 592);
+            panel2.Size = new Size(474, 594);
             panel2.TabIndex = 1;
             // 
             // label6
@@ -186,28 +189,29 @@
             label3.TabIndex = 5;
             label3.Text = "ID:";
             // 
-            // DescriptionTextBox
+            // InfoTextBox
             // 
-            DescriptionTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
-            DescriptionTextBox.Location = new Point(11, 272);
-            DescriptionTextBox.Multiline = true;
-            DescriptionTextBox.Name = "DescriptionTextBox";
-            DescriptionTextBox.Size = new Size(445, 194);
-            DescriptionTextBox.TabIndex = 4;
+            InfoTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            InfoTextBox.Location = new Point(3, 262);
+            InfoTextBox.Multiline = true;
+            InfoTextBox.Name = "InfoTextBox";
+            InfoTextBox.Size = new Size(468, 217);
+            InfoTextBox.TabIndex = 4;
             // 
             // NameTextBox
             // 
-            NameTextBox.Location = new Point(11, 156);
+            NameTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            NameTextBox.Location = new Point(3, 156);
             NameTextBox.Multiline = true;
             NameTextBox.Name = "NameTextBox";
-            NameTextBox.Size = new Size(445, 80);
+            NameTextBox.Size = new Size(468, 80);
             NameTextBox.TabIndex = 3;
             // 
             // CostTextBox
             // 
-            CostTextBox.Location = new Point(67, 99);
+            CostTextBox.Location = new Point(64, 96);
             CostTextBox.Name = "CostTextBox";
-            CostTextBox.Size = new Size(238, 27);
+            CostTextBox.Size = new Size(241, 27);
             CostTextBox.TabIndex = 2;
             // 
             // IdTextBox
@@ -222,7 +226,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            label2.Location = new Point(11, 12);
+            label2.Location = new Point(11, 11);
             label2.Name = "label2";
             label2.Size = new Size(104, 20);
             label2.TabIndex = 0;
@@ -234,7 +238,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             Controls.Add(tableLayoutPanel1);
             Name = "ItemsTab";
-            Size = new Size(929, 598);
+            Size = new Size(800, 600);
             tableLayoutPanel1.ResumeLayout(false);
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
@@ -257,7 +261,7 @@
         private TextBox IdTextBox;
         private TextBox CostTextBox;
         private TextBox NameTextBox;
-        private TextBox DescriptionTextBox;
+        private TextBox InfoTextBox;
         private Label label3;
         private Label label4;
         private Label label5;
