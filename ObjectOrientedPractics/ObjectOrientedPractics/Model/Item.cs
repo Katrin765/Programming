@@ -7,17 +7,39 @@ using System.Threading.Tasks;
 
 namespace ObjectOrientedPractics.Model
 {
+    /// <summary>
+    /// Предоставляет информацию о товаре:
+    /// id, название товара, информация о нём, стоимость.
+    /// </summary>
     public class Item
     {
+        /// <summary>
+        /// Уникальный id товара.
+        /// </summary>
         private readonly int _id;
+        /// <summary>
+        /// Уникальное имя товара.
+        /// </summary>
         private string _name;
+        /// <summary>
+        /// Уникальная информация о товаре.
+        /// </summary>
         private string _info;
+        /// <summary>
+        /// Уникальная стоимость товара.
+        /// </summary>
         private double _cost;
-
+        /// <summary>
+        /// Возращает id товара.
+        /// </summary>
         public int Id
         {  
             get { return _id; } 
         }
+        /// <summary>
+        /// Возращает и задаёт название товара.
+        /// Должно быть непустым и длина не больше 200 символов.
+        /// </summary>
         public string Name
         {
             get { return _name; }
@@ -27,6 +49,10 @@ namespace ObjectOrientedPractics.Model
                 _name = value;
             }
         }
+        /// <summary>
+        /// Возращает и задаёт информацию о товаре.
+        /// Должно быть непустым и длина должна быть не больше 1000 символов.
+        /// </summary>
         public string Info
         {
             get { return _info; }
@@ -36,6 +62,10 @@ namespace ObjectOrientedPractics.Model
                 _info = value;
             }
         }
+        /// <summary>
+        /// Возращает и задаёт стоимость товара.
+        /// Должно быть не меньше 0 и не больше 100000.
+        /// </summary>
         public double Cost
         {
             get { return _cost; }
@@ -48,12 +78,18 @@ namespace ObjectOrientedPractics.Model
                 _cost = value;
             }
         }
+        /// <summary>
+        /// Создаёт экземплляр класса.<see cref="Item"/>
+        /// </summary>
+        /// <param name="name">Название товара.</param>
+        /// <param name="info">Информация о товаре.</param>
+        /// <param name="cost">Стоимость товара</param>
         public Item(string name, string info, double cost)
         {
-            _id = IdGenerator.GetNextId();
             Name = name;
             Info = info;
             Cost = cost;
+            _id = IdGenerator.GetNextId();
         }
     }
 }
