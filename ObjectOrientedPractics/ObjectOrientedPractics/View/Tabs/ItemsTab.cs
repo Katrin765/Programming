@@ -30,6 +30,9 @@ namespace ObjectOrientedPractics.View.Tabs
         public ItemsTab()
         {
             InitializeComponent();
+
+            // Заполняем ComboBox значениями перечисления
+            CategoryComboBox.DataSource = Enum.GetValues(typeof(Category));
         }
         /// <summary>
         /// Обновляет содержимое списка товаров.
@@ -72,7 +75,7 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 if (_currentItem == null)
                 {
-                    Item newItem = new Item(name, info, cost);
+                    Item newItem = new Item(name, info, cost, (Category)CategoryComboBox.SelectedItem);
                     _items.Add(newItem);
                     UpdateListBox(_items.Count - 1);
                 }
@@ -124,6 +127,8 @@ namespace ObjectOrientedPractics.View.Tabs
             NameTextBox.Clear();
             InfoTextBox.Clear();
 
+            CategoryComboBox.SelectedIndex = 0;
+
             IdTextBox.BackColor = Color.White;
             CostTextBox.BackColor = Color.White;
             NameTextBox.BackColor = Color.White;
@@ -144,13 +149,29 @@ namespace ObjectOrientedPractics.View.Tabs
             }
             int index = ItemsListBox.SelectedIndex;
             _currentItem = _items[index];
+            
             IdTextBox.Text = _currentItem.Id.ToString();
             NameTextBox.Text = _currentItem.Name;
             InfoTextBox.Text = _currentItem.Info;
             CostTextBox.Text = _currentItem.Cost.ToString();
+
+            CategoryComboBox.SelectedItem = _currentItem.Category;
+
             CostTextBox.BackColor = Color.White;
             NameTextBox.BackColor = Color.White;
             InfoTextBox.BackColor = Color.White;
+        }
+        /// <summary>
+        /// Обработчик изменения выбранной категории товара.
+        /// </summary>
+        private void CategoryComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_currentItem == null)
+            {
+                return;
+            }
+
+            _currentItem.Category = (Category)CategoryComboBox.SelectedItem;
         }
     } 
 }

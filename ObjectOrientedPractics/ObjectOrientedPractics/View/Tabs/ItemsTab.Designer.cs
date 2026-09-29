@@ -36,6 +36,8 @@
             label1 = new Label();
             ItemsListBox = new ListBox();
             panel2 = new Panel();
+            label7 = new Label();
+            CategoryComboBox = new ComboBox();
             label6 = new Label();
             label5 = new Label();
             label4 = new Label();
@@ -138,6 +140,8 @@
             // panel2
             // 
             panel2.BackColor = Color.White;
+            panel2.Controls.Add(label7);
+            panel2.Controls.Add(CategoryComboBox);
             panel2.Controls.Add(label6);
             panel2.Controls.Add(label5);
             panel2.Controls.Add(label4);
@@ -153,10 +157,28 @@
             panel2.Size = new Size(474, 594);
             panel2.TabIndex = 1;
             // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(11, 147);
+            label7.Name = "label7";
+            label7.Size = new Size(72, 20);
+            label7.TabIndex = 10;
+            label7.Text = "Category:";
+            // 
+            // CategoryComboBox
+            // 
+            CategoryComboBox.FormattingEnabled = true;
+            CategoryComboBox.Location = new Point(89, 147);
+            CategoryComboBox.Name = "CategoryComboBox";
+            CategoryComboBox.Size = new Size(241, 28);
+            CategoryComboBox.TabIndex = 9;
+            CategoryComboBox.SelectedIndexChanged += CategoryComboBox_SelectedIndexChanged;
+            // 
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(11, 239);
+            label6.Location = new Point(11, 298);
             label6.Name = "label6";
             label6.Size = new Size(88, 20);
             label6.TabIndex = 8;
@@ -165,7 +187,7 @@
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(11, 133);
+            label5.Location = new Point(11, 192);
             label5.Name = "label5";
             label5.Size = new Size(52, 20);
             label5.TabIndex = 7;
@@ -192,7 +214,7 @@
             // InfoTextBox
             // 
             InfoTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            InfoTextBox.Location = new Point(3, 262);
+            InfoTextBox.Location = new Point(3, 321);
             InfoTextBox.Multiline = true;
             InfoTextBox.Name = "InfoTextBox";
             InfoTextBox.Size = new Size(468, 217);
@@ -201,7 +223,7 @@
             // NameTextBox
             // 
             NameTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            NameTextBox.Location = new Point(3, 156);
+            NameTextBox.Location = new Point(3, 215);
             NameTextBox.Multiline = true;
             NameTextBox.Name = "NameTextBox";
             NameTextBox.Size = new Size(468, 80);
@@ -209,14 +231,14 @@
             // 
             // CostTextBox
             // 
-            CostTextBox.Location = new Point(64, 96);
+            CostTextBox.Location = new Point(89, 99);
             CostTextBox.Name = "CostTextBox";
             CostTextBox.Size = new Size(241, 27);
             CostTextBox.TabIndex = 2;
             // 
             // IdTextBox
             // 
-            IdTextBox.Location = new Point(64, 56);
+            IdTextBox.Location = new Point(89, 56);
             IdTextBox.Name = "IdTextBox";
             IdTextBox.ReadOnly = true;
             IdTextBox.Size = new Size(241, 27);
@@ -267,5 +289,7 @@
         private Label label5;
         private Label label6;
         private TableLayoutPanel tableLayoutPanel2;
+        private Label label7;
+        private ComboBox CategoryComboBox;
     }
 }
