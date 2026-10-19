@@ -19,6 +19,9 @@ namespace ObjectOrientedPractics.Services
         /// Уникальный счётчик для id покупателей.
         /// </summary>
         private static int _customerIdCounter = 0;
+
+        private static int _orderIdCounter = 0;
+
         /// <summary>
         /// Возращает следующий id товара.
         /// </summary>
@@ -34,6 +37,12 @@ namespace ObjectOrientedPractics.Services
         public static int GetNextCustomerId()
         {
             return ++_customerIdCounter;
+        }
+
+        /// <summary>Возвращает следующий Id заказа.</summary>
+        public static int GetNextOrderId()
+        {
+            return ++_orderIdCounter;
         }
     }
 }

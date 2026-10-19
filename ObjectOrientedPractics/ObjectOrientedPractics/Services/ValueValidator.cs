@@ -27,5 +27,19 @@ namespace ObjectOrientedPractics.Services
                 throw new ArgumentNullException($"{propertyName} должно быть меньше {maxLength}!");
             }
         }
+
+        /// <summary>
+        /// Проверяет, что целое число находится в заданном диапазоне.
+        /// </summary>
+        /// <param name="value">Проверяемая строка.</param>
+        /// <param name="min">Минимальное значение.</param>
+        /// <param name="max">Максимальное значение.</param>
+        /// <param name="propertyName">Имя или свойство параметра, которое выводиться в сообщении об ошибке.</param>
+        /// <exception cref="ArgumentException"></exception>
+        public static void AssertIntOnRange(int value, int min, int max, string propertyName)
+        {
+            if (value < min || value > max)
+                throw new ArgumentException($"{propertyName} должен быть в диапазоне от {min} до {max}.");
+        }
     }
 }

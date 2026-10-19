@@ -28,30 +28,30 @@
         /// </summary>
         private void InitializeComponent()
         {
-            tabControl1 = new TabControl();
+            IyControl1 = new TabControl();
             tabPage1 = new TabPage();
-            itemsTab1 = new ObjectOrientedPractics.View.Tabs.ItemsTab();
+            ItemsTab = new ObjectOrientedPractics.View.Tabs.ItemsTab();
             tabPage2 = new TabPage();
-            customersTab1 = new ObjectOrientedPractics.View.Tabs.CustomersTab();
-            tabControl1.SuspendLayout();
+            CustomersTab = new ObjectOrientedPractics.View.Tabs.CustomersTab();
+            IyControl1.SuspendLayout();
             tabPage1.SuspendLayout();
             tabPage2.SuspendLayout();
             SuspendLayout();
             // 
-            // tabControl1
+            // IyControl1
             // 
-            tabControl1.Controls.Add(tabPage1);
-            tabControl1.Controls.Add(tabPage2);
-            tabControl1.Dock = DockStyle.Fill;
-            tabControl1.Location = new Point(0, 0);
-            tabControl1.Name = "tabControl1";
-            tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(947, 634);
-            tabControl1.TabIndex = 0;
+            IyControl1.Controls.Add(tabPage1);
+            IyControl1.Controls.Add(tabPage2);
+            IyControl1.Dock = DockStyle.Fill;
+            IyControl1.Location = new Point(0, 0);
+            IyControl1.Name = "IyControl1";
+            IyControl1.SelectedIndex = 0;
+            IyControl1.Size = new Size(947, 634);
+            IyControl1.TabIndex = 0;
             // 
             // tabPage1
             // 
-            tabPage1.Controls.Add(itemsTab1);
+            tabPage1.Controls.Add(ItemsTab);
             tabPage1.Location = new Point(4, 29);
             tabPage1.Name = "tabPage1";
             tabPage1.Padding = new Padding(3);
@@ -60,17 +60,17 @@
             tabPage1.Text = "Items";
             tabPage1.UseVisualStyleBackColor = true;
             // 
-            // itemsTab1
+            // ItemsTab
             // 
-            itemsTab1.Dock = DockStyle.Fill;
-            itemsTab1.Location = new Point(3, 3);
-            itemsTab1.Name = "itemsTab1";
-            itemsTab1.Size = new Size(933, 595);
-            itemsTab1.TabIndex = 0;
+            ItemsTab.Dock = DockStyle.Fill;
+            ItemsTab.Location = new Point(3, 3);
+            ItemsTab.Name = "ItemsTab";
+            ItemsTab.Size = new Size(933, 595);
+            ItemsTab.TabIndex = 0;
             // 
             // tabPage2
             // 
-            tabPage2.Controls.Add(customersTab1);
+            tabPage2.Controls.Add(CustomersTab);
             tabPage2.Location = new Point(4, 29);
             tabPage2.Name = "tabPage2";
             tabPage2.Padding = new Padding(3);
@@ -79,23 +79,23 @@
             tabPage2.Text = "Customers";
             tabPage2.UseVisualStyleBackColor = true;
             // 
-            // customersTab1
+            // CustomersTab
             // 
-            customersTab1.Dock = DockStyle.Fill;
-            customersTab1.Location = new Point(3, 3);
-            customersTab1.Name = "customersTab1";
-            customersTab1.Size = new Size(933, 595);
-            customersTab1.TabIndex = 0;
+            CustomersTab.Dock = DockStyle.Fill;
+            CustomersTab.Location = new Point(3, 3);
+            CustomersTab.Name = "CustomersTab";
+            CustomersTab.Size = new Size(933, 595);
+            CustomersTab.TabIndex = 0;
             // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(947, 634);
-            Controls.Add(tabControl1);
+            Controls.Add(IyControl1);
             Name = "MainForm";
             Text = "Object Oriented Practics";
-            tabControl1.ResumeLayout(false);
+            IyControl1.ResumeLayout(false);
             tabPage1.ResumeLayout(false);
             tabPage2.ResumeLayout(false);
             ResumeLayout(false);
@@ -103,10 +103,10 @@
 
         #endregion
 
-        private TabControl tabControl1;
+        private TabControl IyControl1;
         private TabPage tabPage1;
         private TabPage tabPage2;
-        private View.Tabs.ItemsTab itemsTab1;
-        private View.Tabs.CustomersTab customersTab1;
+        private View.Tabs.ItemsTab ItemsTab;
+        private View.Tabs.CustomersTab CustomersTab;
     }
 }

@@ -291,5 +291,6 @@
         private TableLayoutPanel tableLayoutPanel2;
         private Label label7;
         private ComboBox CategoryComboBox;
+
     }
 }

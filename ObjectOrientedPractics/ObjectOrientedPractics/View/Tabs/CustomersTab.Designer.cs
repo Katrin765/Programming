@@ -37,12 +37,11 @@
             CustomersListBox = new ListBox();
             tableLayoutPanel3 = new TableLayoutPanel();
             panel3 = new Panel();
+            AddressControl = new ObjectOrientedPractics.View.Controls.AddressControl();
             label5 = new Label();
-            label4 = new Label();
             label3 = new Label();
             label2 = new Label();
             IDTextBox = new TextBox();
-            AddressTextBox = new TextBox();
             FullNameTextBox = new TextBox();
             panel2 = new Panel();
             tableLayoutPanel1.SuspendLayout();
@@ -148,25 +147,32 @@
             tableLayoutPanel3.Location = new Point(323, 3);
             tableLayoutPanel3.Name = "tableLayoutPanel3";
             tableLayoutPanel3.RowCount = 2;
-            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 44.4444427F));
-            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 55.5555573F));
+            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 64.64646F));
+            tableLayoutPanel3.RowStyles.Add(new RowStyle(SizeType.Percent, 35.3535347F));
             tableLayoutPanel3.Size = new Size(474, 594);
             tableLayoutPanel3.TabIndex = 1;
             // 
             // panel3
             // 
+            panel3.Controls.Add(AddressControl);
             panel3.Controls.Add(label5);
-            panel3.Controls.Add(label4);
             panel3.Controls.Add(label3);
             panel3.Controls.Add(label2);
             panel3.Controls.Add(IDTextBox);
-            panel3.Controls.Add(AddressTextBox);
             panel3.Controls.Add(FullNameTextBox);
             panel3.Dock = DockStyle.Fill;
             panel3.Location = new Point(3, 3);
             panel3.Name = "panel3";
-            panel3.Size = new Size(468, 257);
+            panel3.Size = new Size(468, 378);
             panel3.TabIndex = 1;
+            // 
+            // AddressControl
+            // 
+            AddressControl.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            AddressControl.Location = new Point(0, 149);
+            AddressControl.Name = "AddressControl";
+            AddressControl.Size = new Size(474, 229);
+            AddressControl.TabIndex = 7;
             // 
             // label5
             // 
@@ -177,15 +183,6 @@
             label5.Size = new Size(139, 20);
             label5.TabIndex = 6;
             label5.Text = "Selected Customer";
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Location = new Point(3, 144);
-            label4.Name = "label4";
-            label4.Size = new Size(65, 20);
-            label4.TabIndex = 5;
-            label4.Text = "Address:";
             // 
             // label3
             // 
@@ -213,16 +210,6 @@
             IDTextBox.Size = new Size(121, 27);
             IDTextBox.TabIndex = 0;
             // 
-            // AddressTextBox
-            // 
-            AddressTextBox.AcceptsReturn = true;
-            AddressTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            AddressTextBox.Location = new Point(101, 144);
-            AddressTextBox.Multiline = true;
-            AddressTextBox.Name = "AddressTextBox";
-            AddressTextBox.Size = new Size(364, 110);
-            AddressTextBox.TabIndex = 2;
-            // 
             // FullNameTextBox
             // 
             FullNameTextBox.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -235,9 +222,9 @@
             // 
             panel2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel2.BackColor = SystemColors.ControlLightLight;
-            panel2.Location = new Point(3, 266);
+            panel2.Location = new Point(3, 387);
             panel2.Name = "panel2";
-            panel2.Size = new Size(468, 323);
+            panel2.Size = new Size(468, 204);
             panel2.TabIndex = 0;
             // 
             // CustomersTab
@@ -266,15 +253,14 @@
         private Button AddButton;
         private Button RemoveButton;
         private Label label1;
-        private TextBox IDTextBox;
-        private TextBox FullNameTextBox;
-        private TextBox AddressTextBox;
         private TableLayoutPanel tableLayoutPanel3;
         private Panel panel2;
         private Panel panel3;
-        private Label label2;
-        private Label label3;
-        private Label label4;
         private Label label5;
+        private Label label3;
+        private Label label2;
+        private TextBox IDTextBox;
+        private TextBox FullNameTextBox;
+        private Controls.AddressControl AddressControl;
     }
 }
