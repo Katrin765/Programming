@@ -30,16 +30,19 @@
         {
             tableLayoutPanel1 = new TableLayoutPanel();
             panel1 = new Panel();
-            panel2 = new Panel();
-            ItemsListBox = new ListBox();
-            AddToCartButton = new Button();
             label1 = new Label();
-            CustomersComboBox = new ComboBox();
-            CartListBox = new ListBox();
-            AmountLabel = new Label();
-            CreateOrderButton = new Button();
-            RemoveItemButton = new Button();
+            AddToCartButton = new Button();
+            ItemsListBox = new ListBox();
+            panel2 = new Panel();
+            label3 = new Label();
+            label2 = new Label();
             ClearCartButton = new Button();
+            RemoveItemButton = new Button();
+            CreateOrderButton = new Button();
+            AmountLabel = new Label();
+            CartListBox = new ListBox();
+            CustomersComboBox = new ComboBox();
+            label4 = new Label();
             tableLayoutPanel1.SuspendLayout();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -72,8 +75,38 @@
             panel1.Size = new Size(314, 594);
             panel1.TabIndex = 0;
             // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label1.Location = new Point(3, 27);
+            label1.Name = "label1";
+            label1.Size = new Size(49, 20);
+            label1.TabIndex = 2;
+            label1.Text = "Items";
+            // 
+            // AddToCartButton
+            // 
+            AddToCartButton.Location = new Point(3, 545);
+            AddToCartButton.Name = "AddToCartButton";
+            AddToCartButton.Size = new Size(122, 46);
+            AddToCartButton.TabIndex = 1;
+            AddToCartButton.Text = "Add To Cart";
+            AddToCartButton.UseVisualStyleBackColor = true;
+            // 
+            // ItemsListBox
+            // 
+            ItemsListBox.FormattingEnabled = true;
+            ItemsListBox.Location = new Point(3, 55);
+            ItemsListBox.Name = "ItemsListBox";
+            ItemsListBox.Size = new Size(308, 484);
+            ItemsListBox.TabIndex = 0;
+            // 
             // panel2
             // 
+            panel2.Controls.Add(label4);
+            panel2.Controls.Add(label3);
+            panel2.Controls.Add(label2);
             panel2.Controls.Add(ClearCartButton);
             panel2.Controls.Add(RemoveItemButton);
             panel2.Controls.Add(CreateOrderButton);
@@ -86,83 +119,87 @@
             panel2.Size = new Size(474, 594);
             panel2.TabIndex = 1;
             // 
-            // ItemsListBox
+            // label3
             // 
-            ItemsListBox.FormattingEnabled = true;
-            ItemsListBox.Location = new Point(3, 55);
-            ItemsListBox.Name = "ItemsListBox";
-            ItemsListBox.Size = new Size(308, 484);
-            ItemsListBox.TabIndex = 0;
+            label3.AutoSize = true;
+            label3.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label3.Location = new Point(16, 27);
+            label3.Name = "label3";
+            label3.Size = new Size(82, 20);
+            label3.TabIndex = 7;
+            label3.Text = "Customer:";
             // 
-            // AddToCartButton
+            // label2
             // 
-            AddToCartButton.Location = new Point(3, 545);
-            AddToCartButton.Name = "AddToCartButton";
-            AddToCartButton.Size = new Size(136, 34);
-            AddToCartButton.TabIndex = 1;
-            AddToCartButton.Text = "Add To Cart";
-            AddToCartButton.UseVisualStyleBackColor = true;
+            label2.AutoSize = true;
+            label2.Location = new Point(16, 71);
+            label2.Name = "label2";
+            label2.Size = new Size(39, 20);
+            label2.TabIndex = 6;
+            label2.Text = "Cart:";
             // 
-            // label1
+            // ClearCartButton
             // 
-            label1.AutoSize = true;
-            label1.Location = new Point(40, 27);
-            label1.Name = "label1";
-            label1.Size = new Size(50, 20);
-            label1.TabIndex = 2;
-            label1.Text = "label1";
-            // 
-            // CustomersComboBox
-            // 
-            CustomersComboBox.FormattingEnabled = true;
-            CustomersComboBox.Location = new Point(151, 38);
-            CustomersComboBox.Name = "CustomersComboBox";
-            CustomersComboBox.Size = new Size(302, 28);
-            CustomersComboBox.TabIndex = 0;
-            // 
-            // CartListBox
-            // 
-            CartListBox.FormattingEnabled = true;
-            CartListBox.Location = new Point(3, 172);
-            CartListBox.Name = "CartListBox";
-            CartListBox.Size = new Size(456, 244);
-            CartListBox.TabIndex = 1;
-            // 
-            // AmountLabel
-            // 
-            AmountLabel.AutoSize = true;
-            AmountLabel.Location = new Point(272, 446);
-            AmountLabel.Name = "AmountLabel";
-            AmountLabel.Size = new Size(50, 20);
-            AmountLabel.TabIndex = 2;
-            AmountLabel.Text = "label2";
-            // 
-            // CreateOrderButton
-            // 
-            CreateOrderButton.Location = new Point(33, 460);
-            CreateOrderButton.Name = "CreateOrderButton";
-            CreateOrderButton.Size = new Size(107, 47);
-            CreateOrderButton.TabIndex = 3;
-            CreateOrderButton.Text = "Create Order";
-            CreateOrderButton.UseVisualStyleBackColor = true;
+            ClearCartButton.Location = new Point(356, 328);
+            ClearCartButton.Name = "ClearCartButton";
+            ClearCartButton.Size = new Size(115, 32);
+            ClearCartButton.TabIndex = 5;
+            ClearCartButton.Text = "Clear Cart";
+            ClearCartButton.UseVisualStyleBackColor = true;
             // 
             // RemoveItemButton
             // 
-            RemoveItemButton.Location = new Point(185, 475);
+            RemoveItemButton.Location = new Point(230, 326);
             RemoveItemButton.Name = "RemoveItemButton";
-            RemoveItemButton.Size = new Size(103, 49);
+            RemoveItemButton.Size = new Size(120, 34);
             RemoveItemButton.TabIndex = 4;
             RemoveItemButton.Text = "Remove Item";
             RemoveItemButton.UseVisualStyleBackColor = true;
             // 
-            // ClearCartButton
+            // CreateOrderButton
             // 
-            ClearCartButton.Location = new Point(324, 486);
-            ClearCartButton.Name = "ClearCartButton";
-            ClearCartButton.Size = new Size(115, 42);
-            ClearCartButton.TabIndex = 5;
-            ClearCartButton.Text = "Clear Cart";
-            ClearCartButton.UseVisualStyleBackColor = true;
+            CreateOrderButton.Location = new Point(0, 326);
+            CreateOrderButton.Name = "CreateOrderButton";
+            CreateOrderButton.Size = new Size(138, 34);
+            CreateOrderButton.TabIndex = 3;
+            CreateOrderButton.Text = "Create Order";
+            CreateOrderButton.UseVisualStyleBackColor = true;
+            // 
+            // AmountLabel
+            // 
+            AmountLabel.AutoSize = true;
+            AmountLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            AmountLabel.Location = new Point(390, 305);
+            AmountLabel.Name = "AmountLabel";
+            AmountLabel.Size = new Size(71, 20);
+            AmountLabel.TabIndex = 2;
+            AmountLabel.Text = "Amount:";
+            // 
+            // CartListBox
+            // 
+            CartListBox.FormattingEnabled = true;
+            CartListBox.Location = new Point(3, 113);
+            CartListBox.Name = "CartListBox";
+            CartListBox.Size = new Size(468, 164);
+            CartListBox.TabIndex = 1;
+            // 
+            // CustomersComboBox
+            // 
+            CustomersComboBox.FormattingEnabled = true;
+            CustomersComboBox.Location = new Point(137, 27);
+            CustomersComboBox.Name = "CustomersComboBox";
+            CustomersComboBox.Size = new Size(302, 28);
+            CustomersComboBox.TabIndex = 0;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label4.Location = new Point(390, 285);
+            label4.Name = "label4";
+            label4.Size = new Size(71, 20);
+            label4.TabIndex = 8;
+            label4.Text = "Amount:";
             // 
             // CartsTab
             // 
@@ -193,5 +230,8 @@
         private Button CreateOrderButton;
         private Button RemoveItemButton;
         private Button ClearCartButton;
+        private Label label2;
+        private Label label3;
+        private Label label4;
     }
 }
