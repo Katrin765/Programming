@@ -74,6 +74,7 @@ namespace ObjectOrientedPractics.View.Tabs
             IDTextBox.Clear();
             FullNameTextBox.Clear();
             AddressControl.Address = new Address();
+            IsPriorityCheckBox.Checked = false;
 
             FullNameTextBox.BackColor = Color.White;
 
@@ -88,6 +89,8 @@ namespace ObjectOrientedPractics.View.Tabs
         {
             FullNameTextBox.BackColor = Color.White;
 
+            // Читаем, стоит ли галочка "Is Priority"
+            bool isPriority = IsPriorityCheckBox.Checked;
             string fullname = FullNameTextBox.Text;
 
             try
@@ -96,6 +99,7 @@ namespace ObjectOrientedPractics.View.Tabs
                 {
                     // Создание нового покупателя
                     Customer newCustomer = new Customer(fullname, AddressControl.Address);
+                    newCustomer.IsPriority = isPriority; // Записываем флаг приоритета
                     _customers.Add(newCustomer);
                     UpdateListBox(_customers.Count - 1);
                 }
@@ -104,6 +108,7 @@ namespace ObjectOrientedPractics.View.Tabs
                     // Редактирование существующего
                     _currentCustomer.Fullname = fullname;
                     _currentCustomer.Address = AddressControl.Address;
+                    _currentCustomer.IsPriority = isPriority; // Обновляем флаг
                     UpdateListBox(CustomersListBox.SelectedIndex);
                 }
 
@@ -160,6 +165,7 @@ namespace ObjectOrientedPractics.View.Tabs
             IDTextBox.Text = _currentCustomer.Id.ToString();
             FullNameTextBox.Text = _currentCustomer.Fullname;
             AddressControl.Address = _currentCustomer.Address;
+            IsPriorityCheckBox.Checked = _currentCustomer.IsPriority;
 
             FullNameTextBox.BackColor = Color.White;
         }

@@ -25,6 +25,8 @@ namespace ObjectOrientedPractics.View.Tabs
         /// </summary>
         private Order _currentOrder = null;
 
+        private PriorityOrder _selectedPriorityOrder = null;
+
         /// <summary>
         /// Возвращает и задаёт список покупателей.
         /// </summary>
@@ -57,6 +59,9 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 column.SortMode = DataGridViewColumnSortMode.NotSortable;
             }
+
+            DeliveryTimeComboBox.DataSource = Enum.GetValues(typeof(DeliveryTime));
+            DeliveryTimeComboBox.SelectedIndexChanged += DeliveryTimeComboBox_SelectedIndexChanged;
         }
 
         /// <summary>
@@ -113,11 +118,13 @@ namespace ObjectOrientedPractics.View.Tabs
             if (OrdersDataGridView.SelectedRows.Count == 0) return;
 
             int index = OrdersDataGridView.SelectedRows[0].Index;
-
-            // Проверка, что индекс не выходит за пределы списка
             if (index >= 0 && index < _orders.Count)
             {
                 _currentOrder = _orders[index];
+
+                // Проверяем, является ли заказ приоритетным с помощью оператора as
+                _selectedPriorityOrder = _currentOrder as PriorityOrder;
+
                 ShowOrderDetails();
             }
         }
@@ -130,25 +137,26 @@ namespace ObjectOrientedPractics.View.Tabs
             if (_currentOrder == null) return;
 
             IdTextBox.Text = _currentOrder.Id.ToString();
-
-            // Используем CreatedTextBox, как вы указали
             CreatedTextBox.Text = _currentOrder.Date.ToString("g");
-
-            // Отображаем статус
             StatusComboBox.SelectedItem = _currentOrder.Status;
-
-            // Отображаем адрес
             OrderAddressControl.Address = _currentOrder.Address;
 
-            // Отображаем список товаров
             OrderItemsListBox.Items.Clear();
             foreach (var item in _currentOrder.Items)
-            {
-                OrderItemsListBox.Items.Add($"{item.Name} - {item.Cost} руб.");
-            }
-
-            // Отображаем итоговую сумму
+                OrderItemsListBox.Items.Add($"{item.Name} - {item.Cost}");
             AmountLabel.Text = _currentOrder.Amount.ToString("F2");
+
+            // Логика для приоритетных заказов
+            if (_selectedPriorityOrder != null)
+            {
+                PriorityPanel.Visible = true;
+                DeliveryTimeComboBox.SelectedItem = _selectedPriorityOrder.DeliveryTime;
+            }
+            else
+            {
+                PriorityPanel.Visible = false;
+                _selectedPriorityOrder = null;
+            }
         }
 
         /// <summary>
@@ -179,6 +187,14 @@ namespace ObjectOrientedPractics.View.Tabs
             StatusComboBox.SelectedIndex = -1;
             OrderItemsListBox.Items.Clear();
             AmountLabel.Text = "0,00";
+        }
+
+        private void DeliveryTimeComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_selectedPriorityOrder == null) return;
+
+            // Сохраняем новое время в приоритетный заказ
+            _selectedPriorityOrder.DeliveryTime = (DeliveryTime)DeliveryTimeComboBox.SelectedItem;
         }
     }
 }

@@ -12,6 +12,7 @@ namespace ObjectOrientedPractics.View.Tabs
         private List<Customer> _customers = new List<Customer>();
         private Customer _currentCustomer = null;
 
+
         public List<Item> Items
         {
             get { return _items; }
@@ -95,20 +96,23 @@ namespace ObjectOrientedPractics.View.Tabs
 
         private void CreateOrderButton_Click(object sender, EventArgs e)
         {
-            if (_currentCustomer == null || _currentCustomer.Cart.Items.Count == 0)
+            if (_currentCustomer == null || _currentCustomer.Cart.Items.Count == 0) return;
+
+            // ГЛАВНАЯ МАГИЯ: Переменная базового типа (Order) хранит объект дочернего (PriorityOrder)
+            Order newOrder;
+
+            if (_currentCustomer.IsPriority)
             {
-                MessageBox.Show("Корзина пуста!", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                return;
+                newOrder = new PriorityOrder(); // Создаем дочерний класс
+            }
+            else
+            {
+                newOrder = new Order(); // Создаем базовый класс
             }
 
-            // Создаём заказ и инициализируем данные
-            Order newOrder = new Order();
             newOrder.Address = _currentCustomer.Address;
-
-            // Переносим товары из корзины в заказ
             newOrder.Items.AddRange(_currentCustomer.Cart.Items);
 
-            // Добавляем заказ покупателю и очищаем корзину
             _currentCustomer.Orders.Add(newOrder);
             _currentCustomer.Cart.Items.Clear();
 

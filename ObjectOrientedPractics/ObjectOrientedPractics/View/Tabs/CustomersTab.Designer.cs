@@ -44,6 +44,7 @@
             IDTextBox = new TextBox();
             FullNameTextBox = new TextBox();
             panel2 = new Panel();
+            IsPriorityCheckBox = new CheckBox();
             tableLayoutPanel1.SuspendLayout();
             panel1.SuspendLayout();
             tableLayoutPanel2.SuspendLayout();
@@ -154,6 +155,7 @@
             // 
             // panel3
             // 
+            panel3.Controls.Add(IsPriorityCheckBox);
             panel3.Controls.Add(AddressControl);
             panel3.Controls.Add(label5);
             panel3.Controls.Add(label3);
@@ -227,6 +229,16 @@
             panel2.Size = new Size(468, 204);
             panel2.TabIndex = 0;
             // 
+            // IsPriorityCheckBox
+            // 
+            IsPriorityCheckBox.AutoSize = true;
+            IsPriorityCheckBox.Location = new Point(289, 45);
+            IsPriorityCheckBox.Name = "IsPriorityCheckBox";
+            IsPriorityCheckBox.Size = new Size(92, 24);
+            IsPriorityCheckBox.TabIndex = 8;
+            IsPriorityCheckBox.Text = "Is Priority";
+            IsPriorityCheckBox.UseVisualStyleBackColor = true;
+            // 
             // CustomersTab
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -262,5 +274,6 @@
         private TextBox IDTextBox;
         private TextBox FullNameTextBox;
         private Controls.AddressControl AddressControl;
+        private CheckBox IsPriorityCheckBox;
     }
 }

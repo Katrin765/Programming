@@ -23,6 +23,11 @@ namespace ObjectOrientedPractics.Model
         private Cart _cart;
         private List<Order> _orders;
 
+        /// <summary>
+        /// Возвращает и задаёт значение, является ли покупатель приоритетным.
+        /// </summary>
+        public bool IsPriority { get; set; }
+
         public Cart Cart
         {
             get { return _cart; }

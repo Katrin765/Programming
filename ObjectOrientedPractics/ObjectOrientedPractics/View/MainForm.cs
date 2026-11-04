@@ -35,6 +35,8 @@ namespace ObjectOrientedPractics
             // Передаем данные на вкладку Заказов (нужен список покупателей)
             OrdersTab.Customers = _store.Customers;
 
+            PriorityOrdersTab.Items = _store.Items;
+
             // Подписываемся на событие переключения вкладок, 
             // чтобы обновлять данные на вкладках Корзин и Заказов при переходе на них.
             MainTabControl.SelectedIndexChanged += MainTabControl_SelectedIndexChanged;

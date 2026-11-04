@@ -38,7 +38,10 @@
             CustomerColumn = new DataGridViewTextBoxColumn();
             AddressColumn = new DataGridViewTextBoxColumn();
             AmountColumn = new DataGridViewTextBoxColumn();
-            panel2 = new Panel();
+            PriorityPanel = new Panel();
+            DeliveryTimeComboBox = new ComboBox();
+            label8 = new Label();
+            label7 = new Label();
             label6 = new Label();
             label5 = new Label();
             label4 = new Label();
@@ -50,11 +53,12 @@
             OrderAddressControl = new ObjectOrientedPractics.View.Controls.AddressControl();
             StatusComboBox = new ComboBox();
             IdTextBox = new TextBox();
-            label7 = new Label();
+            panel3 = new Panel();
             tableLayoutPanel1.SuspendLayout();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)OrdersDataGridView).BeginInit();
-            panel2.SuspendLayout();
+            PriorityPanel.SuspendLayout();
+            panel3.SuspendLayout();
             SuspendLayout();
             // 
             // tableLayoutPanel1
@@ -63,7 +67,7 @@
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 40F));
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 60F));
             tableLayoutPanel1.Controls.Add(panel1, 0, 0);
-            tableLayoutPanel1.Controls.Add(panel2, 1, 0);
+            tableLayoutPanel1.Controls.Add(PriorityPanel, 1, 0);
             tableLayoutPanel1.Dock = DockStyle.Fill;
             tableLayoutPanel1.Location = new Point(0, 0);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
@@ -156,25 +160,54 @@
             AmountColumn.ReadOnly = true;
             AmountColumn.Width = 125;
             // 
-            // panel2
+            // PriorityPanel
             // 
-            panel2.Controls.Add(label7);
-            panel2.Controls.Add(label6);
-            panel2.Controls.Add(label5);
-            panel2.Controls.Add(label4);
-            panel2.Controls.Add(label3);
-            panel2.Controls.Add(label2);
-            panel2.Controls.Add(CreatedTextBox);
-            panel2.Controls.Add(AmountLabel);
-            panel2.Controls.Add(OrderItemsListBox);
-            panel2.Controls.Add(OrderAddressControl);
-            panel2.Controls.Add(StatusComboBox);
-            panel2.Controls.Add(IdTextBox);
-            panel2.Dock = DockStyle.Fill;
-            panel2.Location = new Point(323, 3);
-            panel2.Name = "panel2";
-            panel2.Size = new Size(474, 594);
-            panel2.TabIndex = 1;
+            PriorityPanel.Controls.Add(panel3);
+            PriorityPanel.Controls.Add(label7);
+            PriorityPanel.Controls.Add(label6);
+            PriorityPanel.Controls.Add(label5);
+            PriorityPanel.Controls.Add(label4);
+            PriorityPanel.Controls.Add(label3);
+            PriorityPanel.Controls.Add(label2);
+            PriorityPanel.Controls.Add(CreatedTextBox);
+            PriorityPanel.Controls.Add(AmountLabel);
+            PriorityPanel.Controls.Add(OrderItemsListBox);
+            PriorityPanel.Controls.Add(OrderAddressControl);
+            PriorityPanel.Controls.Add(StatusComboBox);
+            PriorityPanel.Controls.Add(IdTextBox);
+            PriorityPanel.Dock = DockStyle.Fill;
+            PriorityPanel.Location = new Point(323, 3);
+            PriorityPanel.Name = "PriorityPanel";
+            PriorityPanel.Size = new Size(474, 594);
+            PriorityPanel.TabIndex = 1;
+            PriorityPanel.Visible = false;
+            // 
+            // DeliveryTimeComboBox
+            // 
+            DeliveryTimeComboBox.FormattingEnabled = true;
+            DeliveryTimeComboBox.Location = new Point(105, 32);
+            DeliveryTimeComboBox.Name = "DeliveryTimeComboBox";
+            DeliveryTimeComboBox.Size = new Size(145, 28);
+            DeliveryTimeComboBox.TabIndex = 13;
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Location = new Point(3, 35);
+            label8.Name = "label8";
+            label8.Size = new Size(103, 20);
+            label8.TabIndex = 12;
+            label8.Text = "Delivery Time:";
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label7.Location = new Point(386, 521);
+            label7.Name = "label7";
+            label7.Size = new Size(71, 20);
+            label7.TabIndex = 11;
+            label7.Text = "Amount:";
             // 
             // label6
             // 
@@ -270,15 +303,14 @@
             IdTextBox.Size = new Size(139, 27);
             IdTextBox.TabIndex = 0;
             // 
-            // label7
+            // panel3
             // 
-            label7.AutoSize = true;
-            label7.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            label7.Location = new Point(386, 521);
-            label7.Name = "label7";
-            label7.Size = new Size(71, 20);
-            label7.TabIndex = 11;
-            label7.Text = "Amount:";
+            panel3.Controls.Add(label8);
+            panel3.Controls.Add(DeliveryTimeComboBox);
+            panel3.Location = new Point(221, 0);
+            panel3.Name = "panel3";
+            panel3.Size = new Size(250, 164);
+            panel3.TabIndex = 14;
             // 
             // OrdersTab
             // 
@@ -291,8 +323,10 @@
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)OrdersDataGridView).EndInit();
-            panel2.ResumeLayout(false);
-            panel2.PerformLayout();
+            PriorityPanel.ResumeLayout(false);
+            PriorityPanel.PerformLayout();
+            panel3.ResumeLayout(false);
+            panel3.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -300,7 +334,7 @@
 
         private TableLayoutPanel tableLayoutPanel1;
         private Panel panel1;
-        private Panel panel2;
+        private Panel PriorityPanel;
         private DataGridView OrdersDataGridView;
         private TextBox IdTextBox;
         private ComboBox StatusComboBox;
@@ -321,5 +355,8 @@
         private DataGridViewTextBoxColumn AddressColumn;
         private DataGridViewTextBoxColumn AmountColumn;
         private Label label7;
+        private Label label8;
+        private ComboBox DeliveryTimeComboBox;
+        private Panel panel3;
     }
 }
