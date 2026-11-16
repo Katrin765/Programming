@@ -20,7 +20,7 @@ namespace ObjectOrientedPractics.Model
         /// <summary>
         /// Создаёт экземпляр класса <see cref="PriorityOrder"/>.
         /// </summary>
-        public PriorityOrder()
+        public PriorityOrder() : base()
         {
             DeliveryDate = DateTime.Now;
             DeliveryTime = DeliveryTime.NineToEleven;
@@ -31,7 +31,7 @@ namespace ObjectOrientedPractics.Model
         /// </summary>
         /// <param name="deliveryDate">Дата доставки.</param>
         /// <param name="deliveryTime">Время доставки.</param>
-        public PriorityOrder(DateTime deliveryDate, DeliveryTime deliveryTime)
+        public PriorityOrder(DateTime deliveryDate, DeliveryTime deliveryTime) : base()
         {
             DeliveryDate = deliveryDate;
             DeliveryTime = deliveryTime;

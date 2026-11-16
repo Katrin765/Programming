@@ -61,6 +61,7 @@ namespace ObjectOrientedPractics.View.Tabs
             }
 
             DeliveryTimeComboBox.DataSource = Enum.GetValues(typeof(DeliveryTime));
+            DeliveryTimeComboBox.Format += DeliveryTimeComboBox_Format;
             DeliveryTimeComboBox.SelectedIndexChanged += DeliveryTimeComboBox_SelectedIndexChanged;
         }
 
@@ -118,14 +119,37 @@ namespace ObjectOrientedPractics.View.Tabs
             if (OrdersDataGridView.SelectedRows.Count == 0) return;
 
             int index = OrdersDataGridView.SelectedRows[0].Index;
+
+            // Проверка на выход за границы
             if (index >= 0 && index < _orders.Count)
             {
                 _currentOrder = _orders[index];
 
-                // Проверяем, является ли заказ приоритетным с помощью оператора as
+                // ПРОВЕРКА НА НАСЛЕДОВАНИЕ
                 _selectedPriorityOrder = _currentOrder as PriorityOrder;
 
-                ShowOrderDetails();
+                // Показываем данные
+                IdTextBox.Text = _currentOrder.Id.ToString();
+                CreatedTextBox.Text = _currentOrder.Date.ToString("g");
+                StatusComboBox.SelectedItem = _currentOrder.Status;
+                OrderAddressControl.Address = _currentOrder.Address;
+
+                OrderItemsListBox.Items.Clear();
+                foreach (var item in _currentOrder.Items)
+                    OrderItemsListBox.Items.Add($"{item.Name} - {item.Cost}");
+
+                AmountLabel.Text = _currentOrder.Amount.ToString("F2");
+
+                // Показываем/скрываем панель времени доставки
+                if (_selectedPriorityOrder != null)
+                {
+                    PanelPriority.Visible = true;
+                    DeliveryTimeComboBox.SelectedItem = _selectedPriorityOrder.DeliveryTime;
+                }
+                else
+                {
+                    PanelPriority.Visible = false;
+                }
             }
         }
 
@@ -149,12 +173,12 @@ namespace ObjectOrientedPractics.View.Tabs
             // Логика для приоритетных заказов
             if (_selectedPriorityOrder != null)
             {
-                PriorityPanel.Visible = true;
+                PanelPriority.Visible = true;
                 DeliveryTimeComboBox.SelectedItem = _selectedPriorityOrder.DeliveryTime;
             }
             else
             {
-                PriorityPanel.Visible = false;
+                PanelPriority.Visible = false;
                 _selectedPriorityOrder = null;
             }
         }
@@ -195,6 +219,37 @@ namespace ObjectOrientedPractics.View.Tabs
 
             // Сохраняем новое время в приоритетный заказ
             _selectedPriorityOrder.DeliveryTime = (DeliveryTime)DeliveryTimeComboBox.SelectedItem;
+        }
+
+        /// <summary>
+        /// Заменяет системные имена перечисления на красивый текст для ComboBox.
+        /// </summary>
+        private void DeliveryTimeComboBox_Format(object sender, ListControlConvertEventArgs e)
+        {
+            if (e.ListItem is DeliveryTime time)
+            {
+                switch (time)
+                {
+                    case DeliveryTime.NineToEleven:
+                        e.Value = "9:00 – 11:00";
+                        break;
+                    case DeliveryTime.ElevenToThirteen:
+                        e.Value = "11:00 – 13:00";
+                        break;
+                    case DeliveryTime.ThirteenToFifteen:
+                        e.Value = "13:00 – 15:00";
+                        break;
+                    case DeliveryTime.FifteenToSeventeen:
+                        e.Value = "15:00 – 17:00";
+                        break;
+                    case DeliveryTime.SeventeenToNineteen:
+                        e.Value = "17:00 – 19:00";
+                        break;
+                    case DeliveryTime.NineteenToTwentyOne:
+                        e.Value = "19:00 – 21:00";
+                        break;
+                }
+            }
         }
     }
 }

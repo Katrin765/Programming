@@ -98,9 +98,9 @@ namespace ObjectOrientedPractics.View.Tabs
         {
             if (_currentCustomer == null || _currentCustomer.Cart.Items.Count == 0) return;
 
-            // ГЛАВНАЯ МАГИЯ: Переменная базового типа (Order) хранит объект дочернего (PriorityOrder)
             Order newOrder;
 
+            // Проверяем флаг!
             if (_currentCustomer.IsPriority)
             {
                 newOrder = new PriorityOrder(); // Создаем дочерний класс
@@ -116,10 +116,9 @@ namespace ObjectOrientedPractics.View.Tabs
             _currentCustomer.Orders.Add(newOrder);
             _currentCustomer.Cart.Items.Clear();
 
-            UpdateCartDisplay();
-            MessageBox.Show("Заказ успешно создан!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            // Обязательно вызовите обновление таблицы, чтобы заказ появился!
+            MessageBox.Show("Заказ создан!");
         }
-
         /// <summary>
         /// Обновляет отображение товаров в корзине и общей суммы.
         /// </summary>

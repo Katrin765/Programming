@@ -20,9 +20,30 @@ namespace ObjectOrientedPractics.View.Tabs
         {
             InitializeComponent();
             StatusComboBox.DataSource = Enum.GetValues(typeof(OrderStatus));
+
+            // Заполняем ComboBox временем
             DeliveryTimeComboBox.DataSource = Enum.GetValues(typeof(DeliveryTime));
+            DeliveryTimeComboBox.Format += DeliveryTimeComboBox_Format;
+
             _priorityOrder = new PriorityOrder();
             UpdateUI();
+        }
+
+        // Обработчик для красивого отображения времени
+        private void DeliveryTimeComboBox_Format(object sender, ListControlConvertEventArgs e)
+        {
+            if (e.ListItem is DeliveryTime time)
+            {
+                switch (time)
+                {
+                    case DeliveryTime.NineToEleven: e.Value = "9:00 – 11:00"; break;
+                    case DeliveryTime.ElevenToThirteen: e.Value = "11:00 – 13:00"; break;
+                    case DeliveryTime.ThirteenToFifteen: e.Value = "13:00 – 15:00"; break;
+                    case DeliveryTime.FifteenToSeventeen: e.Value = "15:00 – 17:00"; break;
+                    case DeliveryTime.SeventeenToNineteen: e.Value = "17:00 – 19:00"; break;
+                    case DeliveryTime.NineteenToTwentyOne: e.Value = "19:00 – 21:00"; break;
+                }
+            }
         }
 
         private void UpdateUI()
