@@ -33,7 +33,10 @@
             CustomerColumn = new DataGridViewTextBoxColumn();
             AddressColumn = new DataGridViewTextBoxColumn();
             AmountColumn = new DataGridViewTextBoxColumn();
+            Column1 = new DataGridViewTextBoxColumn();
             PriorityPanel = new Panel();
+            TotalLabel = new Label();
+            label10 = new Label();
             tableLayoutPanel2 = new TableLayoutPanel();
             PanelPriority = new Panel();
             label9 = new Label();
@@ -102,7 +105,7 @@
             OrdersDataGridView.AllowUserToDeleteRows = false;
             OrdersDataGridView.AllowUserToResizeRows = false;
             OrdersDataGridView.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            OrdersDataGridView.Columns.AddRange(new DataGridViewColumn[] { IdColumn, DateColumn, StatusColumn, CustomerColumn, AddressColumn, AmountColumn });
+            OrdersDataGridView.Columns.AddRange(new DataGridViewColumn[] { IdColumn, DateColumn, StatusColumn, CustomerColumn, AddressColumn, AmountColumn, Column1 });
             OrdersDataGridView.Location = new Point(3, 35);
             OrdersDataGridView.MultiSelect = false;
             OrdersDataGridView.Name = "OrdersDataGridView";
@@ -160,8 +163,18 @@
             AmountColumn.ReadOnly = true;
             AmountColumn.Width = 125;
             // 
+            // Column1
+            // 
+            Column1.HeaderText = "Total";
+            Column1.MinimumWidth = 6;
+            Column1.Name = "Column1";
+            Column1.ReadOnly = true;
+            Column1.Width = 125;
+            // 
             // PriorityPanel
             // 
+            PriorityPanel.Controls.Add(TotalLabel);
+            PriorityPanel.Controls.Add(label10);
             PriorityPanel.Controls.Add(tableLayoutPanel2);
             PriorityPanel.Controls.Add(label7);
             PriorityPanel.Controls.Add(label6);
@@ -173,6 +186,26 @@
             PriorityPanel.Name = "PriorityPanel";
             PriorityPanel.Size = new Size(474, 594);
             PriorityPanel.TabIndex = 1;
+            // 
+            // TotalLabel
+            // 
+            TotalLabel.AutoSize = true;
+            TotalLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            TotalLabel.Location = new Point(378, 541);
+            TotalLabel.Name = "TotalLabel";
+            TotalLabel.Size = new Size(60, 20);
+            TotalLabel.TabIndex = 14;
+            TotalLabel.Text = "label11";
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label10.Location = new Point(378, 521);
+            label10.Name = "label10";
+            label10.Size = new Size(48, 20);
+            label10.TabIndex = 13;
+            label10.Text = "Total:";
             // 
             // tableLayoutPanel2
             // 
@@ -305,7 +338,7 @@
             // 
             label7.AutoSize = true;
             label7.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            label7.Location = new Point(386, 521);
+            label7.Location = new Point(281, 521);
             label7.Name = "label7";
             label7.Size = new Size(71, 20);
             label7.TabIndex = 11;
@@ -325,7 +358,7 @@
             // 
             AmountLabel.AutoSize = true;
             AmountLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            AmountLabel.Location = new Point(386, 548);
+            AmountLabel.Location = new Point(281, 541);
             AmountLabel.Name = "AmountLabel";
             AmountLabel.Size = new Size(71, 20);
             AmountLabel.TabIndex = 4;
@@ -400,5 +433,8 @@
 
         // ИСПРАВЛЕНО: Добавлена недостающая переменная
         private Panel PriorityPanel;
+        private DataGridViewTextBoxColumn Column1;
+        private Label TotalLabel;
+        private Label label10;
     }
 }

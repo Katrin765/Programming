@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Windows.Forms;
 using ObjectOrientedPractics.Model;
+using ObjectOrientedPractics.Model.Enums;
+using ObjectOrientedPractics.Model.Orders;
 
 namespace ObjectOrientedPractics.View.Tabs
 {
@@ -98,14 +100,15 @@ namespace ObjectOrientedPractics.View.Tabs
                 {
                     _orders.Add(order);
 
-                    // Добавляем строку в таблицу (порядок должен совпадать с порядком столбцов)
+                    // ВАЖНО: Убедитесь, что в DataGridView ровно 7 столбцов в этом же порядке!
                     OrdersDataGridView.Rows.Add(
                         order.Id,
                         order.Date.ToString("g"),
                         order.Status,
                         customer.Fullname,
                         order.Address.ToString(),
-                        order.Amount.ToString("F2")
+                        order.Amount.ToString("F2"),      // Базовая сумма (без скидки)
+                        order.Total.ToString("F2")        // Итоговая сумма (со скидкой)
                     );
                 }
             }
@@ -128,28 +131,8 @@ namespace ObjectOrientedPractics.View.Tabs
                 // ПРОВЕРКА НА НАСЛЕДОВАНИЕ
                 _selectedPriorityOrder = _currentOrder as PriorityOrder;
 
-                // Показываем данные
-                IdTextBox.Text = _currentOrder.Id.ToString();
-                CreatedTextBox.Text = _currentOrder.Date.ToString("g");
-                StatusComboBox.SelectedItem = _currentOrder.Status;
-                OrderAddressControl.Address = _currentOrder.Address;
-
-                OrderItemsListBox.Items.Clear();
-                foreach (var item in _currentOrder.Items)
-                    OrderItemsListBox.Items.Add($"{item.Name} - {item.Cost}");
-
-                AmountLabel.Text = _currentOrder.Amount.ToString("F2");
-
-                // Показываем/скрываем панель времени доставки
-                if (_selectedPriorityOrder != null)
-                {
-                    PanelPriority.Visible = true;
-                    DeliveryTimeComboBox.SelectedItem = _selectedPriorityOrder.DeliveryTime;
-                }
-                else
-                {
-                    PanelPriority.Visible = false;
-                }
+                // Вызываем единый метод для обновления интерфейса
+                ShowOrderDetails();
             }
         }
 
@@ -168,9 +151,12 @@ namespace ObjectOrientedPractics.View.Tabs
             OrderItemsListBox.Items.Clear();
             foreach (var item in _currentOrder.Items)
                 OrderItemsListBox.Items.Add($"{item.Name} - {item.Cost}");
-            AmountLabel.Text = _currentOrder.Amount.ToString("F2");
 
-            // Логика для приоритетных заказов
+            // Вывод сумм
+            AmountLabel.Text = _currentOrder.Amount.ToString("F2");
+            TotalLabel.Text = _currentOrder.Total.ToString("F2"); // <-- Теперь Total всегда обновляется!
+
+            // Показываем/скрываем панель времени доставки
             if (_selectedPriorityOrder != null)
             {
                 PanelPriority.Visible = true;
@@ -179,7 +165,6 @@ namespace ObjectOrientedPractics.View.Tabs
             else
             {
                 PanelPriority.Visible = false;
-                _selectedPriorityOrder = null;
             }
         }
 
@@ -206,11 +191,14 @@ namespace ObjectOrientedPractics.View.Tabs
         private void ClearDetails()
         {
             _currentOrder = null;
+            _selectedPriorityOrder = null;
             IdTextBox.Clear();
             CreatedTextBox.Clear();
             StatusComboBox.SelectedIndex = -1;
             OrderItemsListBox.Items.Clear();
             AmountLabel.Text = "0,00";
+            TotalLabel.Text = "0,00";
+            PanelPriority.Visible = false;
         }
 
         private void DeliveryTimeComboBox_SelectedIndexChanged(object sender, EventArgs e)

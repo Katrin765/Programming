@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace ObjectOrientedPractics.Model
+namespace ObjectOrientedPractics.Model.Enums
 {
     /// <summary>
     /// Перечисляет категории товаров.
@@ -39,7 +39,6 @@ namespace ObjectOrientedPractics.Model
         /// <summary>
         /// Косметика.
         /// </summary>
-        Cosmetics,
 
         /// <summary>
         /// Игрушки.

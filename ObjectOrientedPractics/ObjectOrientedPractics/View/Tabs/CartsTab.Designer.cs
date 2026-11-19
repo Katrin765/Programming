@@ -34,6 +34,13 @@
             AddToCartButton = new Button();
             ItemsListBox = new ListBox();
             panel2 = new Panel();
+            TotalLabel = new Label();
+            label7 = new Label();
+            DiscountAmountLabel = new Label();
+            label6 = new Label();
+            label5 = new Label();
+            DiscountsCheckedListBox = new CheckedListBox();
+            label4 = new Label();
             label3 = new Label();
             label2 = new Label();
             ClearCartButton = new Button();
@@ -42,7 +49,6 @@
             AmountLabel = new Label();
             CartListBox = new ListBox();
             CustomersComboBox = new ComboBox();
-            label4 = new Label();
             tableLayoutPanel1.SuspendLayout();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -104,6 +110,12 @@
             // 
             // panel2
             // 
+            panel2.Controls.Add(TotalLabel);
+            panel2.Controls.Add(label7);
+            panel2.Controls.Add(DiscountAmountLabel);
+            panel2.Controls.Add(label6);
+            panel2.Controls.Add(label5);
+            panel2.Controls.Add(DiscountsCheckedListBox);
             panel2.Controls.Add(label4);
             panel2.Controls.Add(label3);
             panel2.Controls.Add(label2);
@@ -118,6 +130,74 @@
             panel2.Name = "panel2";
             panel2.Size = new Size(474, 594);
             panel2.TabIndex = 1;
+            // 
+            // TotalLabel
+            // 
+            TotalLabel.AutoSize = true;
+            TotalLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            TotalLabel.Location = new Point(403, 545);
+            TotalLabel.Name = "TotalLabel";
+            TotalLabel.Size = new Size(51, 20);
+            TotalLabel.TabIndex = 14;
+            TotalLabel.Text = "label8";
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label7.Location = new Point(403, 508);
+            label7.Name = "label7";
+            label7.Size = new Size(58, 20);
+            label7.TabIndex = 13;
+            label7.Text = "TOTAL:";
+            // 
+            // DiscountAmountLabel
+            // 
+            DiscountAmountLabel.AutoSize = true;
+            DiscountAmountLabel.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            DiscountAmountLabel.Location = new Point(335, 439);
+            DiscountAmountLabel.Name = "DiscountAmountLabel";
+            DiscountAmountLabel.Size = new Size(51, 20);
+            DiscountAmountLabel.TabIndex = 12;
+            DiscountAmountLabel.Text = "label7";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label6.Location = new Point(324, 401);
+            label6.Name = "label6";
+            label6.Size = new Size(137, 20);
+            label6.TabIndex = 11;
+            label6.Text = "Discount Amount:";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label5.Location = new Point(16, 378);
+            label5.Name = "label5";
+            label5.Size = new Size(82, 20);
+            label5.TabIndex = 10;
+            label5.Text = "Discounts:";
+            // 
+            // DiscountsCheckedListBox
+            // 
+            DiscountsCheckedListBox.FormattingEnabled = true;
+            DiscountsCheckedListBox.Location = new Point(16, 401);
+            DiscountsCheckedListBox.Name = "DiscountsCheckedListBox";
+            DiscountsCheckedListBox.Size = new Size(213, 180);
+            DiscountsCheckedListBox.TabIndex = 9;
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
+            label4.Location = new Point(390, 285);
+            label4.Name = "label4";
+            label4.Size = new Size(71, 20);
+            label4.TabIndex = 8;
+            label4.Text = "Amount:";
             // 
             // label3
             // 
@@ -191,16 +271,6 @@
             CustomersComboBox.Size = new Size(302, 28);
             CustomersComboBox.TabIndex = 0;
             // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 204);
-            label4.Location = new Point(390, 285);
-            label4.Name = "label4";
-            label4.Size = new Size(71, 20);
-            label4.TabIndex = 8;
-            label4.Text = "Amount:";
-            // 
             // CartsTab
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -233,5 +303,11 @@
         private Label label2;
         private Label label3;
         private Label label4;
+        private CheckedListBox DiscountsCheckedListBox;
+        private Label label5;
+        private Label label6;
+        private Label DiscountAmountLabel;
+        private Label TotalLabel;
+        private Label label7;
     }
 }
