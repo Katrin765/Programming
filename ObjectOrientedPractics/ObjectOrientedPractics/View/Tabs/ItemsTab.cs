@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Windows.Forms;
 using ObjectOrientedPractics.Model;
 using ObjectOrientedPractics.Model.Enums;
+using ObjectOrientedPractics.Services;
 
 namespace ObjectOrientedPractics.View.Tabs
 {
@@ -13,67 +14,73 @@ namespace ObjectOrientedPractics.View.Tabs
     /// </summary>
     public partial class ItemsTab : UserControl
     {
-        /// <summary>
-        /// Список товаров.
-        /// </summary>
         private List<Item> _items = new List<Item>();
-
-        /// <summary>
-        /// Текущий выбранный товар.
-        /// </summary>
+        private List<Item> _displayedItems = new List<Item>();
         private Item _currentItem = null;
 
-        /// <summary>
-        /// Возвращает и задаёт список товаров вкладки.
-        /// </summary>
         public List<Item> Items
         {
             get { return _items; }
             set
             {
-                _items = value;
-                UpdateListBox();
+                _items = value ?? new List<Item>();
+                UpdateDisplayedItems();
             }
         }
 
-        /// <summary>
-        /// Создаёт экземпляр класса <see cref="ItemsTab"/>.
-        /// </summary>
         public ItemsTab()
         {
             InitializeComponent();
 
-            // Заполняем ComboBox значениями перечисления Category
             CategoryComboBox.DataSource = Enum.GetValues(typeof(Category));
+
+            SortComboBox.Items.AddRange(new object[]
+            {
+                "Name",
+                "Cost (Ascending)",
+                "Cost (Descending)"
+            });
+            SortComboBox.SelectedIndex = 0;
+
+            // Привязка событий
+            FindTextBox.TextChanged += FindTextBox_TextChanged;
+            SortComboBox.SelectedIndexChanged += SortComboBox_SelectedIndexChanged;
+ 
         }
 
-        /// <summary>
-        /// Обновляет содержимое списка товаров.
-        /// </summary>
-        /// <param name="selectedIndex">
-        /// Индекс элемента, который нужно выделить после обновления.
-        /// Значение -1 означает, что выделять ничего не нужно.
-        /// </param>
-        private void UpdateListBox(int selectedIndex = -1)
+        private void UpdateDisplayedItems()
+        {
+            if (_items == null) return;
+
+            // 1. ФИЛЬТРАЦИЯ
+            string searchText = FindTextBox.Text;
+
+            List<Item> filtered = DataTools.Filter(_items, item =>
+                string.IsNullOrWhiteSpace(searchText) ||
+                (item.Name != null && item.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase)));
+
+            // 2. СОРТИРОВКА
+            if (SortComboBox.SelectedIndex == 1)
+                _displayedItems = DataTools.Sort(filtered, DataTools.CompareByCostAsc);
+            else if (SortComboBox.SelectedIndex == 2)
+                _displayedItems = DataTools.Sort(filtered, DataTools.CompareByCostDesc);
+            else
+                _displayedItems = DataTools.Sort(filtered, DataTools.CompareByNameAsc);
+
+            UpdateListBox();
+        }
+
+        private void UpdateListBox()
         {
             ItemsListBox.Items.Clear();
-            foreach (var item in _items)
+            foreach (var item in _displayedItems)
             {
                 ItemsListBox.Items.Add($"{item.Id}: {item.Name}");
             }
-            if (selectedIndex >= 0 && selectedIndex < ItemsListBox.Items.Count)
-            {
-                ItemsListBox.SelectedIndex = selectedIndex;
-            }
         }
 
-        /// <summary>
-        /// Очищает поля ввода и сбрасывает текущий выбранный элемент.
-        /// </summary>
         private void ClearInputs()
         {
-            // Сначала обнуляем ссылку на текущий товар,
-            // чтобы обработчик ComboBox сразу вышел по проверке null
             _currentItem = null;
 
             IdTextBox.Clear();
@@ -81,50 +88,43 @@ namespace ObjectOrientedPractics.View.Tabs
             NameTextBox.Clear();
             InfoTextBox.Clear();
 
-            // Сбрасываем ComboBox в первый элемент перечисления
             CategoryComboBox.SelectedIndex = 0;
 
-            // Сбрасываем подсветку
-            IdTextBox.BackColor = Color.White;
             CostTextBox.BackColor = Color.White;
             NameTextBox.BackColor = Color.White;
             InfoTextBox.BackColor = Color.White;
 
-            // Сбрасываем выделение в ListBox
             ItemsListBox.SelectedIndex = -1;
         }
 
-        /// <summary>
-        /// Обработчик нажатия кнопки Add.
-        /// Создаёт новый товар или сохраняет изменения существующего.
-        /// </summary>
         private void AddButton_Click(object sender, EventArgs e)
         {
             CostTextBox.BackColor = Color.White;
             NameTextBox.BackColor = Color.White;
             InfoTextBox.BackColor = Color.White;
 
-            // Парсинг стоимости (точка или запятая)
+            // ЖЕЛЕЗНАЯ ПРОВЕРКА НА ПУСТОТУ
+            if (string.IsNullOrWhiteSpace(CostTextBox.Text))
+            {
+                CostTextBox.BackColor = Color.Red;
+                MessageBox.Show("Поле 'Cost' пустое. Введите стоимость!", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             double cost;
             if (!double.TryParse(CostTextBox.Text, out cost))
             {
-                if (!double.TryParse(CostTextBox.Text,
-                        NumberStyles.Any,
-                        CultureInfo.InvariantCulture,
-                        out cost))
+                if (!double.TryParse(CostTextBox.Text, NumberStyles.Any, CultureInfo.InvariantCulture, out cost))
                 {
                     CostTextBox.BackColor = Color.Red;
-                    MessageBox.Show($"\"{CostTextBox.Text}\" — не число. Введите стоимость цифрами.",
-                        "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    MessageBox.Show($"\"{CostTextBox.Text}\" — не число.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return;
                 }
             }
 
-            // Проверка категории
             if (CategoryComboBox.SelectedItem == null)
             {
-                MessageBox.Show("Выберите категорию товара.",
-                    "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Выберите категорию товара.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
@@ -136,67 +136,53 @@ namespace ObjectOrientedPractics.View.Tabs
             {
                 if (_currentItem == null)
                 {
-                    // Создание нового товара
                     Item newItem = new Item(name, info, cost, category);
                     _items.Add(newItem);
-                    UpdateListBox(_items.Count - 1);
                 }
                 else
                 {
-                    // Редактирование существующего
                     _currentItem.Name = name;
                     _currentItem.Info = info;
                     _currentItem.Cost = cost;
                     _currentItem.Category = category;
-                    UpdateListBox(ItemsListBox.SelectedIndex);
                 }
 
+                UpdateDisplayedItems();
                 ClearInputs();
+
+                // ДЛЯ ОТЛАДКИ: Покажет, что код дошел до конца
+                MessageBox.Show("Товар успешно сохранен!", "Успех", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             catch (ArgumentException ex)
             {
-                // Подсветка по тексту исключения из класса
-                if (ex.Message.Contains(nameof(Item.Name)))
-                    NameTextBox.BackColor = Color.Red;
-                if (ex.Message.Contains(nameof(Item.Info)))
-                    InfoTextBox.BackColor = Color.Red;
-                if (ex.Message.Contains("Стоимость"))
-                    CostTextBox.BackColor = Color.Red;
+                if (ex.Message.Contains(nameof(Item.Name))) NameTextBox.BackColor = Color.Red;
+                if (ex.Message.Contains(nameof(Item.Info))) InfoTextBox.BackColor = Color.Red;
+                if (ex.Message.Contains("Стоимость")) CostTextBox.BackColor = Color.Red;
 
-                MessageBox.Show(ex.Message, "Ошибка валидации",
-                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show(ex.Message, "Ошибка валидации", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             catch (Exception ex)
             {
-                // Ловим всё остальное, чтобы программа не падала
-                MessageBox.Show($"{ex.GetType().Name}: {ex.Message}\n\n{ex.StackTrace}",
-                    "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show($"Неизвестная ошибка: {ex.Message}", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
-        /// <summary>
-        /// Обработчик нажатия кнопки <c>Remove</c>.
-        /// Удаляет выбранный товар из списка.
-        /// </summary>
         private void RemoveButton_Click(object sender, EventArgs e)
         {
             int index = ItemsListBox.SelectedIndex;
             if (index == -1)
             {
-                MessageBox.Show("Выберите товар для удаления.",
-                    "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                MessageBox.Show("Выберите товар для удаления.", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            _items.RemoveAt(index);
-            UpdateListBox();
+            Item itemToRemove = _displayedItems[index];
+            _items.Remove(itemToRemove);
+
+            UpdateDisplayedItems();
             ClearInputs();
         }
 
-        /// <summary>
-        /// Обработчик смены выбранного элемента в списке товаров.
-        /// Заполняет поля ввода данными выбранного товара.
-        /// </summary>
         private void ItemsListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (ItemsListBox.SelectedIndex == -1)
@@ -204,35 +190,35 @@ namespace ObjectOrientedPractics.View.Tabs
                 return;
             }
 
-            int index = ItemsListBox.SelectedIndex;
-            _currentItem = _items[index];
+            _currentItem = _displayedItems[ItemsListBox.SelectedIndex];
 
             IdTextBox.Text = _currentItem.Id.ToString();
             NameTextBox.Text = _currentItem.Name;
             InfoTextBox.Text = _currentItem.Info;
             CostTextBox.Text = _currentItem.Cost.ToString();
-
-            // Синхронизируем ComboBox с категорией выбранного товара
             CategoryComboBox.SelectedItem = _currentItem.Category;
 
-            // Сброс подсветки
             CostTextBox.BackColor = Color.White;
             NameTextBox.BackColor = Color.White;
             InfoTextBox.BackColor = Color.White;
         }
 
-        /// <summary>
-        /// Обработчик изменения выбранной категории товара.
-        /// Присваивает выбранную категорию текущему товару.
-        /// </summary>
         private void CategoryComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (_currentItem == null)
+            if (_currentItem != null)
             {
-                return;
+                _currentItem.Category = (Category)CategoryComboBox.SelectedItem;
             }
+        }
 
-            _currentItem.Category = (Category)CategoryComboBox.SelectedItem;
+        private void FindTextBox_TextChanged(object sender, EventArgs e)
+        {
+            UpdateDisplayedItems();
+        }
+
+        private void SortComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            UpdateDisplayedItems();
         }
     }
 }

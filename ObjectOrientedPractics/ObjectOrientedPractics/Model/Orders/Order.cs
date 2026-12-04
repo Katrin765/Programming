@@ -8,48 +8,31 @@ namespace ObjectOrientedPractics.Model.Orders
     /// <summary>
     /// Хранит данные о заказе.
     /// </summary>
-    public class Order
+    public class Order : IEquatable<Order>
     {
         private readonly int _id;
         private readonly DateTime _date;
         private Address _address;
         private List<Item> _items;
-        /// <summary>
-        /// Размер примененной скидки.
-        /// </summary>
-        public double DiscountAmount { get; set; }
-        /// <summary>
-        /// Конечная стоимость заказа (с учетом скидки).
-        /// </summary>
-        public double Total
-        {
-            get { return Amount - DiscountAmount; }
-        }
 
-        /// <summary>Возвращает Id заказа.</summary>
         public int Id { get { return _id; } }
-
-        /// <summary>Возвращает дату создания.</summary>
         public DateTime Date { get { return _date; } }
 
-        /// <summary>Возвращает и задаёт адрес доставки.</summary>
         public Address Address
         {
             get { return _address; }
             set { _address = value; }
         }
 
-        /// <summary>Возвращает и задаёт список товаров.</summary>
         public List<Item> Items
         {
             get { return _items; }
             set { _items = value; }
         }
 
-        /// <summary>Возвращает и задаёт статус заказа.</summary>
         public OrderStatus Status { get; set; }
+        public double DiscountAmount { get; set; }
 
-        /// <summary>Возвращает общую стоимость заказа.</summary>
         public double Amount
         {
             get
@@ -61,9 +44,11 @@ namespace ObjectOrientedPractics.Model.Orders
             }
         }
 
-        /// <summary>
-        /// Создаёт экземпляр класса <see cref="Order"/>.
-        /// </summary>
+        public double Total
+        {
+            get { return Amount - DiscountAmount; }
+        }
+
         public Order()
         {
             _id = IdGenerator.GetNextOrderId();
@@ -71,6 +56,28 @@ namespace ObjectOrientedPractics.Model.Orders
             _address = new Address();
             _items = new List<Item>();
             Status = OrderStatus.New;
+        }
+
+        /// <inheritdoc/>
+        public bool Equals(Order other)
+        {
+            if (other == null) return false;
+            if (object.ReferenceEquals(this, other)) return true;
+
+            // Заказы равны, если совпадает их уникальный Id
+            return Id == other.Id;
+        }
+
+        /// <inheritdoc/>
+        public override bool Equals(object obj)
+        {
+            return Equals(obj as Order);
+        }
+
+        /// <inheritdoc/>
+        public override int GetHashCode()
+        {
+            return Id.GetHashCode();
         }
     }
 }

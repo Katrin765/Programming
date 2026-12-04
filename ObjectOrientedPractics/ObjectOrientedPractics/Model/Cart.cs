@@ -1,43 +1,38 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 
 namespace ObjectOrientedPractics.Model
 {
     /// <summary>
     /// Хранит данные о корзине покупателя.
     /// </summary>
-    public class Cart
+    public class Cart : ICloneable
     {
-        private List<Item> _items;
+        public List<Item> Items { get; set; }
 
-        /// <summary>
-        /// Возвращает и задаёт список товаров в корзине.
-        /// </summary>
-        public List<Item> Items
-        {
-            get { return _items; }
-            set { _items = value; }
-        }
-
-        /// <summary>
-        /// Возвращает общую стоимость всех товаров в корзине.
-        /// </summary>
         public double Amount
         {
             get
             {
-                if (_items == null || _items.Count == 0) return 0.0;
+                if (Items == null || Items.Count == 0) return 0.0;
                 double total = 0.0;
-                foreach (var item in _items) total += item.Cost;
+                foreach (var item in Items) total += item.Cost;
                 return total;
             }
         }
 
-        /// <summary>
-        /// Создаёт экземпляр класса <see cref="Cart"/>.
-        /// </summary>
         public Cart()
         {
-            _items = new List<Item>();
+            Items = new List<Item>();
+        }
+
+        /// <inheritdoc/>
+        public object Clone()
+        {
+            Cart copy = new Cart();
+            // Создаем НОВЫЙ список, но помещаем в него ССЫЛКИ на те же самые товары
+            copy.Items = new List<Item>(this.Items);
+            return copy;
         }
     }
 }

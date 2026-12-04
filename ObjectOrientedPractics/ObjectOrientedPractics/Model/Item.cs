@@ -1,46 +1,21 @@
-﻿using ObjectOrientedPractics.Model.Enums;
+﻿using System;
 using ObjectOrientedPractics.Services;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using ObjectOrientedPractics.Model.Enums;
 
 namespace ObjectOrientedPractics.Model
 {
     /// <summary>
-    /// Предоставляет информацию о товаре:
-    /// id, название товара, информация о нём, стоимость.
+    /// Хранит данные о товаре.
     /// </summary>
-    public class Item
+    public class Item : ICloneable, IEquatable<Item>, IComparable<Item>
     {
-        /// <summary>
-        /// Уникальный id товара.
-        /// </summary>
         private readonly int _id;
-        /// <summary>
-        /// Уникальное имя товара.
-        /// </summary>
         private string _name;
-        /// <summary>
-        /// Уникальная информация о товаре.
-        /// </summary>
         private string _info;
-        /// <summary>
-        /// Уникальная стоимость товара.
-        /// </summary>
         private double _cost;
-        /// <summary>
-        /// Возращает id товара.
-        /// </summary>
-        public int Id
-        {  
-            get { return _id; } 
-        }
-        /// <summary>
-        /// Возращает и задаёт название товара.
-        /// Должно быть непустым и длина не больше 200 символов.
-        /// </summary>
+
+        public int Id { get { return _id; } }
+
         public string Name
         {
             get { return _name; }
@@ -50,10 +25,7 @@ namespace ObjectOrientedPractics.Model
                 _name = value;
             }
         }
-        /// <summary>
-        /// Возращает и задаёт информацию о товаре.
-        /// Должно быть непустым и длина должна быть не больше 1000 символов.
-        /// </summary>
+
         public string Info
         {
             get { return _info; }
@@ -63,34 +35,19 @@ namespace ObjectOrientedPractics.Model
                 _info = value;
             }
         }
-        /// <summary>
-        /// Возращает и задаёт стоимость товара.
-        /// Должно быть не меньше 0 и не больше 100000.
-        /// </summary>
+
         public double Cost
         {
             get { return _cost; }
             set
             {
-                if (value < 0 || value > 100000)
-                {
-                    throw new ArgumentException("Стоимость должна быть в диапазоне от 0 до 100 000!");
-                }
+                if (value < 0 || value > 100000) throw new ArgumentException("Стоимость должна быть в диапазоне от 0 до 100 000!");
                 _cost = value;
             }
         }
-        /// <summary>
-        /// Возвращает и задаёт категорию товара.
-        /// </summary>
+
         public Category Category { get; set; }
 
-        /// <summary>
-        /// Создаёт экземпляр класса <see cref="Item"/>.
-        /// </summary>
-        /// <param name="name">Название товара.</param>
-        /// <param name="info">Описание товара.</param>
-        /// <param name="cost">Стоимость товара.</param>
-        /// <param name="category">Категория товара.</param>
         public Item(string name, string info, double cost, Category category)
         {
             Name = name;
@@ -98,6 +55,52 @@ namespace ObjectOrientedPractics.Model
             Cost = cost;
             Category = category;
             _id = IdGenerator.GetNextId();
+        }
+
+        // Приватный конструктор для клонирования (чтобы сохранить старый Id)
+        private Item(int id, string name, string info, double cost, Category category)
+        {
+            _id = id;
+            Name = name;
+            Info = info;
+            Cost = cost;
+            Category = category;
+        }
+
+        /// <inheritdoc/>
+        public object Clone()
+        {
+            return new Item(this._id, this.Name, this.Info, this.Cost, this.Category);
+        }
+
+        /// <inheritdoc/>
+        public bool Equals(Item other)
+        {
+            if (other == null) return false;
+            if (object.ReferenceEquals(this, other)) return true;
+
+            // Товары равны, если у них совпадает уникальный Id
+            return Id == other.Id;
+        }
+
+        /// <inheritdoc/>
+        public override bool Equals(object obj)
+        {
+            return Equals(obj as Item);
+        }
+
+        /// <inheritdoc/>
+        public override int GetHashCode()
+        {
+            return Id.GetHashCode();
+        }
+
+        /// <inheritdoc/>
+        public int CompareTo(Item other)
+        {
+            if (other == null) return 1;
+            // Сравниваем по стоимости
+            return this.Cost.CompareTo(other.Cost);
         }
     }
 }
